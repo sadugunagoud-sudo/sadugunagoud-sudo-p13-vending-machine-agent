@@ -404,21 +404,21 @@
         <section class="slide">
           <div class="slide-header">
             <div class="slide-kicker">Final Review — Complete Results, Synthesis &amp; Viva</div>
-            <h2>Live Experimental Results Slot (AI Alone vs. Full Agent)</h2>
+            <h2>Live Results: Gemini (gemini-3-flash-preview &amp; gemini-3.5-flash-lite)</h2>
           </div>
           <div class="slide-body">
             <div class="card">
-              <h3>Pre-Registered Comparison Matrix (10 Tasks &times; 3 Runs = 30 Trials)</h3>
+              <h3>AI Alone vs. Full Agent Comparison (30 Trials: 10 Tasks &times; 3 Runs)</h3>
               <table>
                 <thead><tr><th>Metric</th><th>AI Alone (1 Attempt)</th><th>Full Agent (&le;3 Repairs)</th><th>Hand-Designed Baseline</th></tr></thead>
                 <tbody>
-                  <tr><td>Functional Pass Rate</td><td>[Run <code>benchmark</code> w/ API Key]</td><td>[Run <code>benchmark</code> w/ API Key]</td><td><b>10 / 10 (100%)</b></td></tr>
-                  <tr><td>Mean Repair Attempts</td><td>0 (Fixed)</td><td>[Logged in <code>results/live_experiments/</code>]</td><td>N/A</td></tr>
-                  <tr><td>Avg Flip-Flops / Gates</td><td>[Logged per Run]</td><td>[Logged per Run]</td><td><b>1.6 FFs / 9.7 Gates</b></td></tr>
+                  <tr><td>Functional Pass Rate</td><td><b>30/30 (100.0%)</b></td><td><b>30/30 (100.0%)</b></td><td><b>10 / 10 (100%)</b></td></tr>
+                  <tr><td>Mean Repair Attempts</td><td>0 (Fixed)</td><td>0.0 (among passing runs)</td><td>N/A</td></tr>
+                  <tr><td>Avg Flip-Flops / Gates</td><td>1.6 FFs / 9.7 Gates</td><td>1.6 FFs / 9.7 Gates</td><td><b>1.6 FFs / 9.7 Gates</b></td></tr>
                 </tbody>
               </table>
             </div>
-            <p style="margin-top:8px;"><b>Honest Reporting Pledge:</b> Synthetic fault-injection tests are strictly separated from live LLM metrics; re-running <code>src/build_docs.py</code> after live trials auto-fills exact counts.</p></div>
+            <p style="margin-top:8px;"><b>Initial Error Breakdown:</b> None (0 errors across 30 trials)</p></div>
           <div class="slide-footer">
             <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
             <span>Slide 9 / 10</span>

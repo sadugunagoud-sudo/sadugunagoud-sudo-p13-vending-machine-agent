@@ -108,17 +108,21 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
 
-    if args.command == "test":
-        sys.exit(cmd_test())
-    elif args.command == "verify-baselines":
-        sys.exit(cmd_verify_baselines())
-    elif args.command == "demo-repair":
-        sys.exit(cmd_demo_repair(args.task, args.fault))
-    elif args.command == "run-task":
-        sys.exit(cmd_run_single(args.task, args.provider, args.model, args.api_key, args.base_url))
-    elif args.command == "benchmark":
-        summary = run_live_experiments(root, args.provider, args.model, args.runs, args.api_key, args.base_url)
-        print(f"Benchmark done: AI alone={summary['ai_alone_pass_rate_pct']}%, Full agent={summary['full_agent_pass_rate_pct']}%")
+    try:
+        if args.command == "test":
+            sys.exit(cmd_test())
+        elif args.command == "verify-baselines":
+            sys.exit(cmd_verify_baselines())
+        elif args.command == "demo-repair":
+            sys.exit(cmd_demo_repair(args.task, args.fault))
+        elif args.command == "run-task":
+            sys.exit(cmd_run_single(args.task, args.provider, args.model, args.api_key, args.base_url))
+        elif args.command == "benchmark":
+            summary = run_live_experiments(root, args.provider, args.model, args.runs, args.api_key, args.base_url)
+            print(f"Benchmark done: AI alone={summary['ai_alone_pass_rate_pct']}%, Full agent={summary['full_agent_pass_rate_pct']}%")
+    except (RuntimeError, ValueError) as exc:
+        print(f"\n[ERROR] {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -213,10 +214,21 @@ def run_live_experiments(
 
     run_records: List[Dict[str, Any]] = []
     error_counts: Dict[str, int] = {}
+    total_planned = len(tasks) * runs_per_task
+    idx_counter = 0
 
     for task in tasks:
         for run_idx in range(1, runs_per_task + 1):
+            idx_counter += 1
+            print(f"[{idx_counter}/{total_planned}] Running {task.task_id} (run {run_idx}/{runs_per_task})...", flush=True)
             res: AgentRunResult = agent.run_task(task, run_index=run_idx)
+            print(
+                f"   -> AI Alone: {'PASS' if res.initial_passed else 'FAIL'} | "
+                f"Full Agent: {'PASS' if res.final_passed else 'FAIL'} "
+                f"(repairs={res.repair_attempts_used}, err={res.initial_error_category})",
+                flush=True,
+            )
+            time.sleep(1.5)
             if not res.initial_passed:
                 error_counts[res.initial_error_category] = error_counts.get(res.initial_error_category, 0) + 1
             run_records.append(

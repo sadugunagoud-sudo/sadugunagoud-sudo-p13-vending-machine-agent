@@ -4,15 +4,15 @@
 **Project:** P13 — Vending Machine FSM Agent  
 **Team ID:** Team 17  
 **Institution:** Dayananda Sagar Academy of Technology and Management  
-**Repository:** https://github.com/sadugunagoud-sudo/p13-vending-machine-agent
+**Repository:** https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent
 
 ---
 
 ## 1. Declared AI Models & Versions Used
 | Role | AI Model Name & Version | Purpose | Verification Method |
 | --- | --- | --- | --- |
-| Design-under-Test Agent Backend | `[e.g., gemini-2.5-flash / gpt-4o-mini — auto-logged in logs/agent_runs.jsonl]` | Reads plain-English vending machine requests, drafts Mealy state tables, and applies repairs from failing traces. | Exhaustively verified on every coin sequence up to length 5 against hand-written `VendingReferenceModel` and cycle-accurate `GateLevelSimulator`. |
-| Development & Documentation Assistant | `[e.g., Google Antigravity / Gemini]` | Assisted with project scaffolding, Quine-McCluskey/SVG utilities, unit tests, and IEEE paper/slide templates. | Verified via `unittest` suite (16/16 passing), manual code inspection, hand-verified truth tables, and literature citation checks against primary sources. |
+| Design-under-Test Agent Backend | Google Gemini API: `gemini-3-flash-preview` (runs 1–23) & `gemini-3.5-flash-lite` via `gemini-flash-lite-latest` (runs 24–30) — logged in `logs/live_gemini_gemini-2.5-flash/agent_runs.jsonl` | Reads plain-English vending machine requests, drafts Mealy state tables, and applies repairs from failing traces. | Exhaustively verified on every coin sequence up to length 5 against hand-written `VendingReferenceModel` and cycle-accurate `GateLevelSimulator` (30/30 runs passed). |
+| Development & Documentation Assistant | Google Antigravity (Gemini) | Assisted with project scaffolding, Quine-McCluskey/SVG utilities, unit tests, and IEEE paper/slide templates. | Verified via `unittest` suite (18/18 passing), manual code inspection, hand-verified truth tables, and literature citation checks against primary sources. |
 
 ## 2. Independent Verification Compliance (Programme Rule 3 & Rule 8)
 We formally declare that:

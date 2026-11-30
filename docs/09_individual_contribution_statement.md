@@ -3,7 +3,7 @@
 **Programme:** Digital Electronics — Agentic AI Mini Project Programme  
 **Project:** P13 — Vending Machine FSM Agent  
 **Team:** Team 17 — Dayananda Sagar Academy of Technology and Management  
-**Repository:** https://github.com/sadugunagoud-sudo/p13-vending-machine-agent  
+**Repository:** https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent  
 **Submission Milestone:** Final Review (4 Marks — Individual Contribution Rubric)
 
 ---

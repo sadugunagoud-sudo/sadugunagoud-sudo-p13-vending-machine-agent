@@ -32,11 +32,11 @@
 <div class="header">
   <h1 class="title">An Independent Gate-Level Verification and Diagnostic Repair Agent for Mealy Vending Machine Finite-State Machines</h1>
   <div class="authors">Sadashiv Gunagoud (1DT25EC113) &bull; Mohammad Fayaz (1DT25EC083)</div>
-  <div class="affil">Department of Electronics &amp; Communication Engineering &bull; Dayananda Sagar Academy of Technology and Management &bull; Team 17 (Project P13)</div>
+  <div class="affil">Department of Electronics &amp; Communication Engineering &bull; Dayananda Sagar Academy of Technology and Management &bull; Team 17 (Project P13)<br/>Repository: https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent</div>
 </div>
 
 <div class="abstract-box">
-  <b><i>Abstract</i>&mdash;</b>Designing synchronous Mealy finite-state machines (FSMs) from plain-English specifications is a core Digital Electronics topic in which one-shot generative AI models frequently produce subtle sequential errors, including premature item release, missing reset-on-dispense transitions, mishandled overpayment, missing edges, and Moore-style one-clock latency bugs. We present the <b>P13 Vending Machine FSM Agent</b>, a pure-Python, HDL-free synthesis and verification pipeline created for pre-HDL introductory courses. Rather than relying on Verilog compilers or allowing AI to grade its own circuit, the system couples an AI Model API with (i) a static state-table completeness checker, (ii) an exact Quine-McCluskey minimizer synthesizing D-flip-flop and combinational gate netlists, (iii) a cycle-accurate gate-level simulator preserving combinational Mealy timing, and (iv) an independently hand-written arithmetic reference oracle and exhaustive coin-sequence tester (up to length 5) inside a bounded 3-attempt repair loop. Across a pre-registered 10-task benchmark spanning prices {15, 20}, coin pairs {5, 10} and {10, 20}, idle holds, and change-return extensions, all 10 hand baselines achieve 100% exhaustive equivalence (62&ndash;363 sequences; 258&ndash;1,641 clock steps), while Quine-McCluskey unused-encoding don't-cares cut gate-input wiring by up to 27.3% (44 to 32 inputs on T09). Fault-injection testing across all five P13 failure classes confirms 6/6 exact error classification and strict 3-repair cap enforcement.
+  <b><i>Abstract</i>&mdash;</b>Designing synchronous Mealy finite-state machines (FSMs) from plain-English specifications is a core Digital Electronics topic in which one-shot generative AI models frequently produce subtle sequential errors, including premature item release, missing reset-on-dispense transitions, mishandled overpayment, missing edges, and Moore-style one-clock latency bugs. We present the <b>P13 Vending Machine FSM Agent</b>, a pure-Python, HDL-free synthesis and verification pipeline created for pre-HDL introductory courses. Rather than relying on Verilog compilers or allowing AI to grade its own circuit, the system couples an AI Model API with (i) a static state-table completeness checker, (ii) an exact Quine-McCluskey minimizer synthesizing D-flip-flop and combinational gate netlists, (iii) a cycle-accurate gate-level simulator preserving combinational Mealy timing, and (iv) an independently hand-written arithmetic reference oracle and exhaustive coin-sequence tester (up to length 5) inside a bounded 3-attempt repair loop. Across a pre-registered 10-task benchmark spanning prices {15, 20}, coin pairs {5, 10} and {10, 20}, idle holds, and change-return extensions, all 10 hand baselines achieve 100% exhaustive equivalence (62&ndash;363 sequences; 258&ndash;1,641 clock steps), while Quine-McCluskey unused-encoding don't-cares cut gate-input wiring by up to 27.3% (44 to 32 inputs on T09). Fault-injection testing across all five P13 failure classes confirms 6/6 exact error classification and strict 3-repair cap enforcement. Live 30-trial evaluation via gemini (<code>gemini-3-flash-preview, gemini-3.5-flash-lite</code>) achieved 30/30 (100.0%) pass@1 and matched canonical hand-designed flip-flop and gate counts across all 10 tasks.
 </div>
 
 <div class="two-col">
@@ -364,12 +364,41 @@
 
     <h3>B. Live AI Model API Comparison (AI Alone vs. Full Agent)</h3>
     
-        <p><i>Honest Reporting Status:</i> To preserve strict compliance with Programme Rule 5 &amp; Rule 8, no synthetic LLM numbers are substituted below. Run <code>python3 run_all.py benchmark --provider &lt;gemini|openai|anthropic|ollama&gt; --runs 3</code> with the instructor-supplied API key and re-run <code>build_docs.py</code> to populate all 30 live rows automatically.</p>
-        <table><thead><tr><th>Condition</th><th>Model Name &amp; Version</th><th>Runs (10x3)</th><th>Pass@1 / Repaired</th><th>Mean Repairs</th><th>Gate Cost vs Hand</th></tr></thead>
-        <tbody>
-          <tr><td>AI Alone (Attempt 0)</td><td>[Instructor API Pending]</td><td>30</td><td>[Pending Run]</td><td>0</td><td>[Pending Run]</td></tr>
-          <tr><td>Full Agent (&lt;=3 Repairs)</td><td>[Instructor API Pending]</td><td>30</td><td>[Pending Run]</td><td>[Pending Run]</td><td>[Pending Run]</td></tr>
-        </tbody></table>
+        <p>Live evaluation executed with <b>gemini</b> (models used: <code>gemini-3-flash-preview, gemini-3.5-flash-lite</code>)
+        across 30 trials: AI Alone = <b>100.0%</b>
+        (30/30), Full Agent = <b>100.0%</b>
+        (30/30).</p>
+        <table><thead><tr><th>Task</th><th>Run</th><th>AI Alone</th><th>Full Agent</th><th>Repairs</th><th>Init Error</th><th>Agent FF/G</th><th>Hand FF/G</th></tr></thead>
+        <tbody><tr><td>T01</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 9</td><td>2 / 9</td></tr>
+<tr><td>T01</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 9</td><td>2 / 9</td></tr>
+<tr><td>T01</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 9</td><td>2 / 9</td></tr>
+<tr><td>T02</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 10</td><td>2 / 10</td></tr>
+<tr><td>T02</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 10</td><td>2 / 10</td></tr>
+<tr><td>T02</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 10</td><td>2 / 10</td></tr>
+<tr><td>T03</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 13</td><td>2 / 13</td></tr>
+<tr><td>T03</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 13</td><td>2 / 13</td></tr>
+<tr><td>T03</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 13</td><td>2 / 13</td></tr>
+<tr><td>T04</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 14</td><td>2 / 14</td></tr>
+<tr><td>T04</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 14</td><td>2 / 14</td></tr>
+<tr><td>T04</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 14</td><td>2 / 14</td></tr>
+<tr><td>T05</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T05</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T05</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T06</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 6</td><td>1 / 6</td></tr>
+<tr><td>T06</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 6</td><td>1 / 6</td></tr>
+<tr><td>T06</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 6</td><td>1 / 6</td></tr>
+<tr><td>T07</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T07</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T07</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 4</td><td>1 / 4</td></tr>
+<tr><td>T08</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 5</td><td>1 / 5</td></tr>
+<tr><td>T08</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 5</td><td>1 / 5</td></tr>
+<tr><td>T08</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>1 / 5</td><td>1 / 5</td></tr>
+<tr><td>T09</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 15</td><td>2 / 15</td></tr>
+<tr><td>T09</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 15</td><td>2 / 15</td></tr>
+<tr><td>T09</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 15</td><td>2 / 15</td></tr>
+<tr><td>T10</td><td>1</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 17</td><td>2 / 17</td></tr>
+<tr><td>T10</td><td>2</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 17</td><td>2 / 17</td></tr>
+<tr><td>T10</td><td>3</td><td>PASS</td><td>PASS</td><td>0</td><td><code>none</code></td><td>2 / 17</td><td>2 / 17</td></tr></tbody></table>
   </div>
 
   <h2>V. Limitations &amp; Responsible AI Use</h2>

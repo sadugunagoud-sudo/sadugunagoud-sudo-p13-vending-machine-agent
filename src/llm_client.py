@@ -81,32 +81,195 @@ class BaseAIProvider:
         raise NotImplementedError
 
 
-def _http_post_json(url: str, payload: Dict[str, Any], headers: Dict[str, str], timeout: int = 90) -> Dict[str, Any]:
+def _sanitize_url(url: str) -> str:
+    return re.sub(r"([?&]key=)[^&]+", r"\1***", url)
+
+
+def _http_post_json(
+    url: str,
+    payload: Dict[str, Any],
+    headers: Dict[str, str],
+    timeout: int = 90,
+    max_retries: int = 4,
+) -> Dict[str, Any]:
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    safe_url = _sanitize_url(url)
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read().decode("utf-8")
+                return json.loads(body)
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                wait_s = float(retry_after) if (retry_after and retry_after.isdigit()) else min(45.0, 6.0 * (2**attempt))
+                print(f"  [API rate/transient HTTP {exc.code}] Waiting {wait_s:.0f}s before retry ({attempt + 1}/{max_retries})...", flush=True)
+                time.sleep(wait_s)
+                continue
+            raise RuntimeError(f"HTTP {exc.code} from {safe_url}: {err_body}") from exc
+        except urllib.error.URLError as exc:
+            if attempt < max_retries:
+                wait_s = 4.0 * (attempt + 1)
+                time.sleep(wait_s)
+                continue
+            raise RuntimeError(f"Network error contacting {safe_url}: {exc.reason}") from exc
+    raise RuntimeError(f"Exhausted retries contacting {safe_url}")
+
+
+def _http_get_json(url: str, headers: Dict[str, str], timeout: int = 30) -> Dict[str, Any]:
+    safe_url = _sanitize_url(url)
+    req = urllib.request.Request(url, headers=headers, method="GET")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read().decode("utf-8")
-            return json.loads(body)
+            return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {exc.code} from {url}: {err_body}") from exc
+        raise RuntimeError(f"HTTP {exc.code} from {safe_url}: {err_body}") from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error contacting {url}: {exc.reason}") from exc
+        raise RuntimeError(f"Network error contacting {safe_url}: {exc.reason}") from exc
 
 
 class GeminiProvider(BaseAIProvider):
-    """Google Gemini REST API backend."""
+    """Google Gemini REST API backend (supports both AI Studio and Vertex AI Express keys)."""
 
     provider_name = "gemini"
 
+    _PREFERRED_FLASH_MODELS = (
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3-flash-preview",
+        "gemini-3-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+    )
+
     def __init__(self, model_name: str = "gemini-2.5-flash", api_key: Optional[str] = None, temperature: float = 0.2):
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-        if not self.api_key:
+        raw_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if not raw_key or not raw_key.strip():
             raise ValueError("Missing GEMINI_API_KEY or GOOGLE_API_KEY environment variable.")
-        self.model_name = model_name
-        self.model_version = model_name
+        self.api_key = raw_key.strip()
+        self.model_name = model_name.strip()
+        self.model_version = self.model_name
         self.temperature = temperature
+        self._resolved_url: Optional[str] = None
+
+    def _headers(self) -> Dict[str, str]:
+        return {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key,
+        }
+
+    def _discover_ai_studio_models(self) -> List[str]:
+        try:
+            data = _http_get_json("https://generativelanguage.googleapis.com/v1beta/models", self._headers())
+        except RuntimeError:
+            return []
+        available: List[str] = []
+        skip_tokens = ("tts", "image", "audio", "robotics", "embedding", "aqa", "lyria", "veo", "imagen", "computer-use")
+        for m in data.get("models", []):
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" not in methods:
+                continue
+            name = str(m.get("name", ""))
+            if name.startswith("models/"):
+                name = name[len("models/") :]
+            low = name.lower()
+            if not name or any(tok in low for tok in skip_tokens):
+                continue
+            if name:
+                available.append(name)
+        if not available:
+            return []
+        # Rank preferred Flash models first, then any other Flash models, then remaining models
+        ordered: List[str] = []
+        for pref in self._PREFERRED_FLASH_MODELS:
+            if pref in available and pref not in ordered:
+                ordered.append(pref)
+        for m in available:
+            if "flash" in m.lower() and m not in ordered:
+                ordered.append(m)
+        for m in available:
+            if m not in ordered:
+                ordered.append(m)
+        return ordered
+
+    def _post_with_fallback(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        headers = self._headers()
+        if self._resolved_url is not None:
+            try:
+                return _http_post_json(self._resolved_url, payload, headers, max_retries=5)
+            except RuntimeError as exc:
+                if "HTTP 503" not in str(exc) and "HTTP 429" not in str(exc):
+                    raise
+                print(f"  [Gemini] '{self.model_name}' congested; switching to an available fallback model...", flush=True)
+                self._resolved_url = None
+
+        # Build candidate (url, model_id, label) sequence:
+        # 1. Requested model on Google AI Studio
+        # 2. Discovered AI Studio models (handles 404/503/429)
+        # 3. Vertex AI Express Mode endpoints (for AQ. Express keys)
+        candidates: List[tuple[str, str, str]] = [
+            (
+                f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent",
+                self.model_name,
+                "Google AI Studio",
+            )
+        ]
+
+        last_err: Optional[Exception] = None
+        tried_urls = set()
+
+        def try_candidate(url: str, mod: str, label: str) -> Optional[Dict[str, Any]]:
+            nonlocal last_err
+            if url in tried_urls:
+                return None
+            tried_urls.add(url)
+            try:
+                resp = _http_post_json(url, payload, headers, max_retries=1)
+                self._resolved_url = url
+                if mod != self.model_name:
+                    print(f"  [Gemini] Auto-selected '{mod}' via {label}", flush=True)
+                    self.model_name = mod
+                    self.model_version = mod
+                elif label != "Google AI Studio":
+                    print(f"  [Gemini] Connected via {label} using '{mod}'", flush=True)
+                return resp
+            except RuntimeError as exc:
+                last_err = exc
+                msg = str(exc)
+                # Continue fallback on missing model/endpoint OR overloaded/rate-limited model
+                if any(code in msg for code in ("HTTP 404", "HTTP 400", "HTTP 403", "HTTP 503", "HTTP 429")):
+                    print(f"  [Gemini] Skipping '{mod}' on {label} ({msg.splitlines()[0][:80]})", flush=True)
+                    return None
+                raise
+
+        for url, mod, label in candidates:
+            res = try_candidate(url, mod, label)
+            if res is not None:
+                return res
+
+        # Probe AI Studio /v1beta/models dynamically
+        for mod in self._discover_ai_studio_models()[:12]:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
+            res = try_candidate(url, mod, "Google AI Studio")
+            if res is not None:
+                return res
+
+        # Probe Vertex AI Express Mode endpoints (handles Vertex Express AQ. keys)
+        express_models = [self.model_name] + [m for m in self._PREFERRED_FLASH_MODELS if m != self.model_name]
+        for api_ver in ("v1beta1", "v1"):
+            for mod in express_models:
+                url = f"https://aiplatform.googleapis.com/{api_ver}/publishers/google/models/{mod}:generateContent"
+                res = try_candidate(url, mod, f"Vertex AI Express ({api_ver})")
+                if res is not None:
+                    return res
+
+        if last_err is not None:
+            raise last_err
+        raise RuntimeError("No working Gemini API endpoint/model found for the supplied API key.")
 
     def generate(
         self,
@@ -116,7 +279,6 @@ class GeminiProvider(BaseAIProvider):
         attempt_idx: int = 0,
     ) -> LLMResponse:
         t0 = time.perf_counter()
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent?key={self.api_key}"
         contents = []
         for msg in messages:
             role = "model" if msg["role"] == "assistant" else "user"
@@ -130,7 +292,7 @@ class GeminiProvider(BaseAIProvider):
                 "responseMimeType": "application/json",
             },
         }
-        resp_data = _http_post_json(url, payload, {"Content-Type": "application/json"})
+        resp_data = self._post_with_fallback(payload)
         latency = (time.perf_counter() - t0) * 1000.0
 
         text = ""

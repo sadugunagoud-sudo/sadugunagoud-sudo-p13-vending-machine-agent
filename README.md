@@ -3,7 +3,7 @@
 **Digital Electronics — Agentic AI Mini Project Programme (Team 17)**  
 **Team Members:** Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`)  
 **Institution:** Dayananda Sagar Academy of Technology and Management  
-**Repository:** https://github.com/sadugunagoud-sudo/p13-vending-machine-agent  
+**Repository:** https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent  
 
 Pure-Python, HDL-free Mealy Finite-State Machine synthesis, gate-level simulation, independent reference verification, and 3-attempt diagnostic repair agent.
 
