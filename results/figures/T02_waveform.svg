@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 605 310" width="605" height="310">
+<rect width="605" height="310" fill="#ffffff" rx="8"/>
+<text x="302.5" y="24" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">T02 Timing Waveform: seq=[5, 10, 10, 10, 5]</text>
+<text x="123" y="73" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#334155">CLK</text>
+<line x1="135" y1="87" x2="585" y2="87" stroke="#e2e8f0" stroke-width="1"/>
+<text x="123" y="123" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#334155">Coin Input</text>
+<line x1="135" y1="137" x2="585" y2="137" stroke="#e2e8f0" stroke-width="1"/>
+<text x="123" y="173" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#334155">State Q(t)</text>
+<line x1="135" y1="187" x2="585" y2="187" stroke="#e2e8f0" stroke-width="1"/>
+<text x="123" y="223" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#334155">Release (REL)</text>
+<line x1="135" y1="237" x2="585" y2="237" stroke="#e2e8f0" stroke-width="1"/>
+<text x="123" y="273" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#334155">Change (CHG)</text>
+<line x1="135" y1="287" x2="585" y2="287" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="135" y1="45" x2="135" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="179.0" y="44" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">t=0</text>
+<line x1="223" y1="45" x2="223" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="267.0" y="44" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">t=1</text>
+<line x1="311" y1="45" x2="311" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="355.0" y="44" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">t=2</text>
+<line x1="399" y1="45" x2="399" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="443.0" y="44" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">t=3</text>
+<line x1="487" y1="45" x2="487" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="531.0" y="44" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">t=4</text>
+<line x1="575" y1="45" x2="575" y2="290" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<path d="M 135 82 L 135 82 L 179.0 82 L 179.0 58 L 223 58 L 223 82 L 223 82 L 267.0 82 L 267.0 58 L 311 58 L 311 82 L 311 82 L 355.0 82 L 355.0 58 L 399 58 L 399 82 L 399 82 L 443.0 82 L 443.0 58 L 487 58 L 487 82 L 487 82 L 531.0 82 L 531.0 58 L 575 58 L 575 82" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="138" y="106" width="82" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="179.0" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">5</text>
+<rect x="138" y="156" width="82" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+<text x="179.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">S0->S5</text>
+<rect x="226" y="106" width="82" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="267.0" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">10</text>
+<rect x="226" y="156" width="82" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+<text x="267.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">S5->S0</text>
+<rect x="314" y="106" width="82" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="355.0" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">10</text>
+<rect x="314" y="156" width="82" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+<text x="355.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">S0->S10</text>
+<rect x="402" y="106" width="82" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="443.0" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">10</text>
+<rect x="402" y="156" width="82" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+<text x="443.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">S10->S0</text>
+<rect x="490" y="106" width="82" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="531.0" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">5</text>
+<rect x="490" y="156" width="82" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+<text x="531.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">S0->S5</text>
+<rect x="224" y="207" width="86" height="25" fill="#14b8a6" fill-opacity="0.18"/>
+<text x="267.0" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">REL=1</text>
+<rect x="400" y="207" width="86" height="25" fill="#14b8a6" fill-opacity="0.18"/>
+<text x="443.0" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">REL=1</text>
+<path d="M 135 232 L 223 232 L 223 207 L 311 207 L 311 232 L 399 232 L 399 207 L 487 207 L 487 232 L 575 232" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="138" y="256" width="82" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="179.0" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">0</text>
+<rect x="226" y="256" width="82" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="267.0" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">0</text>
+<rect x="314" y="256" width="82" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="355.0" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">0</text>
+<rect x="402" y="256" width="82" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="443.0" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">5</text>
+<rect x="490" y="256" width="82" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="531.0" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">0</text>
+</svg>

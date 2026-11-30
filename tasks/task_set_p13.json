@@ -1,0 +1,112 @@
+{
+  "programme": "Digital Electronics - Agentic AI Mini Project Programme",
+  "project_id": "P13",
+  "project_title": "Vending Machine FSM Agent",
+  "protocol": {
+    "runs_per_task": 3,
+    "max_repair_attempts": 3,
+    "max_sequence_length": 5
+  },
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "P15_C5_10_NoChange",
+      "request_text": "Design a Mealy vending machine FSM that accepts 5-unit and 10-unit coins, dispenses the item as soon as the inserted total reaches at least 15 units, resets to 0 after dispensing, and does not return change.",
+      "price": 15,
+      "coins": [5, 10],
+      "has_change_return": false,
+      "max_seq_len": 5,
+      "notes": "Classic textbook 3-state Mealy machine (S0, S5, S10); overpayment at 20 releases item with no change."
+    },
+    {
+      "task_id": "T02",
+      "title": "P15_C5_10_WithChange",
+      "request_text": "Design a Mealy vending machine FSM for an item priced at 15 units that accepts 5 and 10 unit coins, releases the item at 15 or more units, returns any excess change (such as 5 units on a 20-unit total), and resets to 0 after release.",
+      "price": 15,
+      "coins": [5, 10],
+      "has_change_return": true,
+      "max_seq_len": 5,
+      "notes": "Extension variant: 3 states with 1-bit change output (5 units on S10 + 10)."
+    },
+    {
+      "task_id": "T03",
+      "title": "P20_C5_10_NoChange",
+      "request_text": "Build a Mealy finite-state machine for a 20-unit vending machine accepting 5 and 10 unit coins. Release the item when total inserted is 20 units or above, with no change returned, and reset immediately after dispensing.",
+      "price": 20,
+      "coins": [5, 10],
+      "has_change_return": false,
+      "max_seq_len": 5,
+      "notes": "4-state Mealy machine (S0, S5, S10, S15); tests 4-state zero-unused-state encoding."
+    },
+    {
+      "task_id": "T04",
+      "title": "P20_C5_10_WithChange",
+      "request_text": "Create a Mealy vending machine FSM with an item cost of 20 units accepting 5 and 10 unit coins. When at least 20 units are inserted, release the item immediately, output the excess change (5 units if 25 inserted), and reset to the initial state.",
+      "price": 20,
+      "coins": [5, 10],
+      "has_change_return": true,
+      "max_seq_len": 5,
+      "notes": "4-state Mealy machine with change return (5 units on S15 + 10)."
+    },
+    {
+      "task_id": "T05",
+      "title": "P15_C10_20_NoChange",
+      "request_text": "Design a Mealy FSM vending machine priced at 15 units that accepts 10-unit and 20-unit coins, releases the item whenever accumulated coins reach or exceed 15 units without returning change, and resets on release.",
+      "price": 15,
+      "coins": [10, 20],
+      "has_change_return": false,
+      "max_seq_len": 5,
+      "notes": "2-state minimal Mealy machine (S0, S10); coin 20 causes immediate single-coin overpayment release."
+    },
+    {
+      "task_id": "T06",
+      "title": "P15_C10_20_WithChange",
+      "request_text": "Design a Mealy vending machine FSM for a 15-unit item accepting 10-unit and 20-unit coins. Release the item immediately upon reaching 15 or more units, output exact excess change (5 units on 20 total, 15 units on 30 total), and return to the 0-balance state.",
+      "price": 15,
+      "coins": [10, 20],
+      "has_change_return": true,
+      "max_seq_len": 5,
+      "notes": "2-state Mealy machine with multi-value change (0, 5, 15 -> 2-bit change bus)."
+    },
+    {
+      "task_id": "T07",
+      "title": "P20_C10_20_NoChange",
+      "request_text": "Build a Mealy vending machine controller for a 20-unit product accepting 10 and 20 unit coins. Dispense the item on reaching at least 20 units without change return, resetting to idle state right after dispensing.",
+      "price": 20,
+      "coins": [10, 20],
+      "has_change_return": false,
+      "max_seq_len": 5,
+      "notes": "2-state Mealy machine (S0, S10); coin 20 from S0 exact match, from S10 overpay."
+    },
+    {
+      "task_id": "T08",
+      "title": "P20_C10_20_WithChange",
+      "request_text": "Design a Mealy vending machine FSM for a 20-unit item accepting 10-unit and 20-unit coins, dispensing the item at 20 or more units, returning 10 units of change on a 30-unit overpayment, and resetting after release.",
+      "price": 20,
+      "coins": [10, 20],
+      "has_change_return": true,
+      "max_seq_len": 5,
+      "notes": "2-state Mealy machine with 10-unit change on S10 + 20."
+    },
+    {
+      "task_id": "T09",
+      "title": "P15_C0_5_10_Idle_NoChange",
+      "request_text": "Design a synchronous Mealy vending machine FSM priced at 15 units with three input conditions per clock cycle: no coin (0), 5-unit coin (5), or 10-unit coin (10). Hold the balance on 0, release the item at 15 or more units without change return, and reset after release.",
+      "price": 15,
+      "coins": [0, 5, 10],
+      "has_change_return": false,
+      "max_seq_len": 5,
+      "notes": "3-state Mealy machine with explicit idle input 0 (2-bit coin bus with unused input code 11 don't-care)."
+    },
+    {
+      "task_id": "T10",
+      "title": "P20_C0_5_10_Idle_WithChange",
+      "request_text": "Design a synchronous Mealy vending machine FSM priced at 20 units supporting no coin (0), 5-unit coin (5), and 10-unit coin (10) inputs. Retain balance when 0 is applied, release the item immediately at 20 or more units with excess change return (5 units on 25 total), and reset to 0 after dispensing.",
+      "price": 20,
+      "coins": [0, 5, 10],
+      "has_change_return": true,
+      "max_seq_len": 5,
+      "notes": "4-state Mealy machine with explicit idle input 0 and change return."
+    }
+  ]
+}

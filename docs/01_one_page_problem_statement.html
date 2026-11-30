@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>P13 One-Page Problem Statement</title>
+<style>
+  @page { size: letter; margin: 0.55in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 1.38; color: #0f172a; margin: 0; }
+  h1 { font-size: 15pt; color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 4px; margin: 0 0 8px 0; }
+  h2 { font-size: 11.2pt; color: #1e3a8a; margin: 10px 0 4px 0; }
+  p, li { margin: 3px 0; }
+  ul, ol { padding-left: 18px; margin: 4px 0; }
+  .meta { background: #eff6ff; padding: 6px 10px; border-radius: 5px; font-size: 9.2pt; margin-bottom: 8px; }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 6px auto; }
+</style></head><body>
+  <h1>One-Page Problem Statement &mdash; Project P13: Vending Machine FSM Agent</h1>
+  <div class="meta"><b>Team 17:</b> Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083) &nbsp;|&nbsp; <b>College:</b> Dayananda Sagar Academy of Technology and Management<br/><b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Block:</b> Mealy FSM &nbsp;|&nbsp; <b>Stack:</b> Pure Python + Gate Simulator + Quine-McCluskey (No HDL)</div>
+  <h2>1. Problem Statement</h2>
+  <p>A coin-operated vending machine is a canonical Mealy FSM whose dispense (<code>release</code>) and excess <code>change</code> outputs depend on both accumulated balance state and incoming coin input. One-shot AI generation of FSM logic frequently fails due to wrong-total release, missing reset-on-dispense transitions, mishandled overpayment, omitted transitions, or Moore-style one-clock output latency. This project develops an autonomous <b>Vending Machine FSM Agent</b> in pure Python that reads plain-English specifications, drafts state diagrams and Mealy tables via an AI Model API, compiles them into minimized D-flip-flop + logic-gate circuits, verifies every coin sequence up to length 5 against an independently hand-written reference model, and feeds failing traces back for up to 3 repair attempts.</p>
+  <h2>2. Core Objectives</h2>
+  <ol>
+    <li>Generate Mealy state diagrams and complete state transition tables from plain-English requests.</li>
+    <li>Cover all coin sequences up to length 5, including exact payment, idle retention, and overpayment/change return.</li>
+    <li>Verify every candidate circuit independently against a hand-written Python arithmetic oracle.</li>
+    <li>Diagnose failures into five taxonomy classes and repair within a strict maximum of 3 attempts.</li>
+    <li>Report flip-flop counts, Quine-McCluskey gate counts (with vs. without don't-cares), and max fan-in against hand baselines.</li>
+  </ol>
+  <h2>3. Agent Architecture</h2>
+  <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="760" height="250" fill="#ffffff" rx="6"/>
+  <rect x="16" y="26" width="124" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="78" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1e3a8a">Plain-English</text>
+  <text x="78" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#1e40af">Task Request</text>
+
+  <rect x="172" y="26" width="126" height="58" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+  <text x="235" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#14532d">AI Model API</text>
+  <text x="235" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#166534">Drafts State Table</text>
+
+  <rect x="330" y="26" width="126" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="393" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">Table Checker</text>
+  <text x="393" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">Missing Transitions</text>
+
+  <rect x="488" y="26" width="128" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="552" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">QM Circuit Builder</text>
+  <text x="552" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">DFF + Gate Netlist</text>
+
+  <rect x="644" y="26" width="102" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="695" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">Python Gate</text>
+  <text x="695" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">Simulator</text>
+
+  <rect x="488" y="138" width="258" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="617" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#78350f">Independent Exhaustive Tester</text>
+  <text x="617" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#92400e">Hand-Written Reference Oracle (&lt;=5 Coins)</text>
+
+  <rect x="172" y="138" width="258" height="62" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="301" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#7f1d1d">Repair Loop (Max 3 Attempts)</text>
+  <text x="301" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#991b1b">Failing Coin Sequence + Trace + Category</text>
+
+  <rect x="16" y="138" width="124" height="62" rx="6" fill="#ecfeff" stroke="#0e7490" stroke-width="1.6"/>
+  <text x="78" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#164e63">Logs &amp; Metrics</text>
+  <text x="78" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#155e75">FF / Gate / SVG</text>
+
+  <line x1="140" y1="55" x2="170" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="298" y1="55" x2="328" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="456" y1="55" x2="486" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="616" y1="55" x2="642" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="695" y1="84" x2="695" y2="136" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="488" y1="169" x2="432" y2="169" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 235 138 L 235 86" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 552 200 L 552 224 L 78 224 L 78 202" fill="none" stroke="#0e7490" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="315" y="238" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#0e7490">PASS (or Cap Exhausted) -> Report Verification, Gate Count &amp; State Diagrams</text>
+</svg></div>
+  <h2>4. Fixed 10-Task Protocol &amp; Evaluation Metrics</h2>
+  <ul>
+    <li><b>Task Set:</b> 10 fixed variations across prices {15, 20}, coins {5, 10} and {10, 20}, explicit idle <code>0</code> cycles, and change-return extensions (5 without, 5 with).</li>
+    <li><b>Protocol:</b> 3 runs per task (30 runs total), comparing <b>AI Alone (Attempt 0)</b> vs. <b>Full Agent (&le;3 repairs)</b> vs. <b>Hand-Designed Baselines</b>.</li>
+    <li><b>Metrics:</b> First-attempt pass rate, repaired pass rate, mean repair steps, FF/gate count, fan-in, and error frequency across the 5 P13 fault modes.</li>
+  </ul>
+</body></html>

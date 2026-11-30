@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arrow-vend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="760" height="460" fill="#ffffff" rx="8"/>
+<text x="380.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">T10: P20_C0_5_10_Idle_WithChange</text>
+<text x="380.0" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Price=20 | Coins=[0, 5, 10] | Change Return=Yes | Format: coin / release,change</text>
+<line x1="295.0" y1="108.0" x2="342.0" y2="108.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="100.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563eb">reset</text>
+<path d="M 397.0 80.8 C 427.6 23.0, 332.4 23.0, 363.0 80.8" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="338.0" y="7.0" width="84" height="18" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="380.0" y="20.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0 / 0,0</text>
+<path d="M 401.2 134.9 Q 433.0 195.0 491.0 224.7" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="406.2" y="180.2" width="61.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="436.7" y="193.2" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">5 / 0,0</text>
+<path d="M 371.0 142.0 Q 314.0 248.0 371.0 351.0" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="300.5" y="237.2" width="68.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="334.5" y="250.2" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">10 / 0,0</text>
+<path d="M 547.2 265.0 C 605.0 295.6, 605.0 200.4, 547.2 231.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="568.0" y="237.0" width="84" height="18" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="610.0" y="250.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0 / 0,0</text>
+<path d="M 493.1 269.2 Q 433.0 301.0 403.3 359.0" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="407.3" y="294.7" width="61.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="437.8" y="307.7" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">5 / 0,0</text>
+<path d="M 486.0 244.0 Q 380.0 224.0 277.0 244.0" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="346.8" y="220.0" width="68.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="380.8" y="233.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">10 / 0,0</text>
+<path d="M 363.0 415.2 C 332.4 473.0, 427.6 473.0, 397.0 415.2" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="338.0" y="467.0" width="84" height="18" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="380.0" y="480.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0 / 0,0</text>
+<path d="M 358.8 361.1 Q 327.0 301.0 269.0 271.3" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="292.8" y="295.8" width="61.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="323.3" y="308.8" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">5 / 0,0</text>
+<path d="M 389.0 354.0 Q 446.0 248.0 389.0 145.0" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arrow-vend)"/>
+<rect x="391.5" y="238.8" width="68.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="425.5" y="251.8" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">10 / 1,0</text>
+<path d="M 212.8 231.0 C 155.0 200.4, 155.0 295.6, 212.8 265.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="108.0" y="237.0" width="84" height="18" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="150.0" y="250.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0 / 0,0</text>
+<path d="M 266.9 226.8 Q 327.0 195.0 356.7 137.0" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arrow-vend)"/>
+<rect x="253.2" y="181.3" width="138.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="322.2" y="194.3" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">5 / 1,0 | 10 / 1,5</text>
+<circle cx="380.0" cy="108.0" r="34.0" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="380.0" cy="108.0" r="29.0" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+<text x="380.0" y="113.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S0</text>
+<circle cx="520.0" cy="248.0" r="34.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<text x="520.0" y="253.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S5</text>
+<circle cx="380.0" cy="388.0" r="34.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<text x="380.0" y="393.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S10</text>
+<circle cx="240.0" cy="248.0" r="34.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<text x="240.0" y="253.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S15</text>
+</svg>

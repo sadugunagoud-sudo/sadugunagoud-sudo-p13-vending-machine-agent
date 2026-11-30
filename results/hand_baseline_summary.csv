@@ -1,0 +1,11 @@
+task_id,title,price,coins,has_change,num_states,flip_flops,gates_with_dc,gates_no_dc,total_inputs_with_dc,total_inputs_no_dc,max_fan_in,depth,sequences_tested,steps_tested,passed
+T01,P15_C5_10_NoChange,15,"[5, 10]",False,3,2,9,10,17,21,3,3,62,258,True
+T02,P15_C5_10_WithChange,15,"[5, 10]",True,3,2,10,11,19,24,3,3,62,258,True
+T03,P20_C5_10_NoChange,20,"[5, 10]",False,4,2,13,13,26,26,3,3,62,258,True
+T04,P20_C5_10_WithChange,20,"[5, 10]",True,4,2,14,14,29,29,3,3,62,258,True
+T05,P15_C10_20_NoChange,15,"[10, 20]",False,2,1,4,4,6,6,2,2,62,258,True
+T06,P15_C10_20_WithChange,15,"[10, 20]",True,2,1,6,6,10,10,2,2,62,258,True
+T07,P20_C10_20_NoChange,20,"[10, 20]",False,2,1,4,4,6,6,2,2,62,258,True
+T08,P20_C10_20_WithChange,20,"[10, 20]",True,2,1,5,5,8,8,2,2,62,258,True
+T09,P15_C0_5_10_Idle_NoChange,15,"[0, 5, 10]",False,3,2,15,15,32,44,3,3,363,1641,True
+T10,P20_C0_5_10_Idle_WithChange,20,"[0, 5, 10]",True,4,2,17,17,40,46,4,3,363,1641,True

@@ -1,0 +1,118 @@
+{
+  "note": "Deterministic software fault-injection validation (NOT live LLM benchmark data).",
+  "total_cases": 6,
+  "all_assertions_passed": true,
+  "cases": [
+    {
+      "case_id": "F01",
+      "task_id": "T01",
+      "injected_fault": "missing_transitions",
+      "diagnosed_initial_error": "missing_transitions",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 1,
+      "repair_attempts_used": 1,
+      "total_ai_calls": 2,
+      "initial_passed": false,
+      "final_passed": true,
+      "expected_final_passed": true,
+      "repair_cap_respected": true,
+      "first_failing_sequence": null,
+      "failure_summary": "Missing transition for state 'S10' on coin input 10."
+    },
+    {
+      "case_id": "F02",
+      "task_id": "T01",
+      "injected_fault": "wrong_total_release",
+      "diagnosed_initial_error": "wrong_total_release",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 1,
+      "repair_attempts_used": 1,
+      "total_ai_calls": 2,
+      "initial_passed": false,
+      "final_passed": true,
+      "expected_final_passed": true,
+      "repair_cap_respected": true,
+      "first_failing_sequence": [
+        5
+      ],
+      "failure_summary": "Item released at wrong total at step 0: balance_before=0, coin=5 (total=5, price=15), expected release=0 (change=0), got release=1 (change=0)."
+    },
+    {
+      "case_id": "F03",
+      "task_id": "T03",
+      "injected_fault": "not_reset_after_release",
+      "diagnosed_initial_error": "not_reset_after_release",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 2,
+      "repair_attempts_used": 2,
+      "total_ai_calls": 3,
+      "initial_passed": false,
+      "final_passed": true,
+      "expected_final_passed": true,
+      "repair_cap_respected": true,
+      "first_failing_sequence": [
+        5,
+        10,
+        10
+      ],
+      "failure_summary": "After item release at step 2, next_state was 'S5' instead of reset_state 'S0'."
+    },
+    {
+      "case_id": "F04",
+      "task_id": "T06",
+      "injected_fault": "overpayment_mishandled",
+      "diagnosed_initial_error": "overpayment_mishandled",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 2,
+      "repair_attempts_used": 2,
+      "total_ai_calls": 3,
+      "initial_passed": false,
+      "final_passed": true,
+      "expected_final_passed": true,
+      "repair_cap_respected": true,
+      "first_failing_sequence": [
+        20
+      ],
+      "failure_summary": "Overpayment change mishandled at step 0: total=20, expected change=5, got 0."
+    },
+    {
+      "case_id": "F05",
+      "task_id": "T02",
+      "injected_fault": "output_one_clock_late",
+      "diagnosed_initial_error": "output_one_clock_late",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 3,
+      "repair_attempts_used": 3,
+      "total_ai_calls": 4,
+      "initial_passed": false,
+      "final_passed": true,
+      "expected_final_passed": true,
+      "repair_cap_respected": true,
+      "first_failing_sequence": [
+        10,
+        10
+      ],
+      "failure_summary": "Output is one clock late (Moore-style delay): at step 1 total reached 20 >= 15, expected immediate Mealy release=1, got 0, and state 'S_DELAY_REL' outputs release=1 on the following clock."
+    },
+    {
+      "case_id": "F06",
+      "task_id": "T04",
+      "injected_fault": "overpayment_mishandled",
+      "diagnosed_initial_error": "overpayment_mishandled",
+      "diagnosis_exact_match": true,
+      "repairs_needed_config": 4,
+      "repair_attempts_used": 3,
+      "total_ai_calls": 4,
+      "initial_passed": false,
+      "final_passed": false,
+      "expected_final_passed": false,
+      "repair_cap_respected": true,
+      "first_failing_sequence": [
+        5,
+        10,
+        10
+      ],
+      "failure_summary": "Overpayment change mishandled at step 2: total=25, expected change=5, got 0."
+    }
+  ]
+}

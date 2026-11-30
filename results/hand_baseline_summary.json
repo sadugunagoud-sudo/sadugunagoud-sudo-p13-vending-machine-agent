@@ -1,0 +1,459 @@
+[
+  {
+    "task_id": "T01",
+    "title": "P15_C5_10_NoChange",
+    "price": 15,
+    "coins": [
+      5,
+      10
+    ],
+    "has_change": false,
+    "num_states": 3,
+    "flip_flops": 2,
+    "gates_with_dc": 9,
+    "gates_no_dc": 10,
+    "gate_breakdown_with_dc": {
+      "NOT": 3,
+      "AND": 4,
+      "OR": 2
+    },
+    "total_inputs_with_dc": 17,
+    "total_inputs_no_dc": 21,
+    "max_fan_in": 3,
+    "depth": 3,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(Q0 & ~X0) | (~Q1 & ~Q0 & X0)",
+      "D0": "~Q1 & ~Q0 & ~X0",
+      "REL": "Q1 | (Q0 & X0)"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & ~Q0 & X0) | (~Q1 & Q0 & ~X0)",
+      "D0": "~Q1 & ~Q0 & ~X0",
+      "REL": "(Q1 & ~Q0) | (~Q1 & Q0 & X0)"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10"
+    },
+    "coin_encoding": {
+      "5": "0",
+      "10": "1"
+    }
+  },
+  {
+    "task_id": "T02",
+    "title": "P15_C5_10_WithChange",
+    "price": 15,
+    "coins": [
+      5,
+      10
+    ],
+    "has_change": true,
+    "num_states": 3,
+    "flip_flops": 2,
+    "gates_with_dc": 10,
+    "gates_no_dc": 11,
+    "gate_breakdown_with_dc": {
+      "NOT": 3,
+      "AND": 5,
+      "OR": 2
+    },
+    "total_inputs_with_dc": 19,
+    "total_inputs_no_dc": 24,
+    "max_fan_in": 3,
+    "depth": 3,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(Q0 & ~X0) | (~Q1 & ~Q0 & X0)",
+      "D0": "~Q1 & ~Q0 & ~X0",
+      "REL": "Q1 | (Q0 & X0)",
+      "CHG0": "Q1 & X0"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & ~Q0 & X0) | (~Q1 & Q0 & ~X0)",
+      "D0": "~Q1 & ~Q0 & ~X0",
+      "REL": "(Q1 & ~Q0) | (~Q1 & Q0 & X0)",
+      "CHG0": "Q1 & ~Q0 & X0"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10"
+    },
+    "coin_encoding": {
+      "5": "0",
+      "10": "1"
+    }
+  },
+  {
+    "task_id": "T03",
+    "title": "P20_C5_10_NoChange",
+    "price": 20,
+    "coins": [
+      5,
+      10
+    ],
+    "has_change": false,
+    "num_states": 4,
+    "flip_flops": 2,
+    "gates_with_dc": 13,
+    "gates_no_dc": 13,
+    "gate_breakdown_with_dc": {
+      "NOT": 3,
+      "AND": 7,
+      "OR": 3
+    },
+    "total_inputs_with_dc": 26,
+    "total_inputs_no_dc": 26,
+    "max_fan_in": 3,
+    "depth": 3,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(~Q1 & X0) | (~Q1 & Q0) | (Q1 & ~Q0 & ~X0)",
+      "D0": "(~Q0 & ~X0) | (~Q1 & Q0 & X0)",
+      "REL": "(Q1 & X0) | (Q1 & Q0)"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & X0) | (~Q1 & Q0) | (Q1 & ~Q0 & ~X0)",
+      "D0": "(~Q0 & ~X0) | (~Q1 & Q0 & X0)",
+      "REL": "(Q1 & X0) | (Q1 & Q0)"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10",
+      "S15": "11"
+    },
+    "coin_encoding": {
+      "5": "0",
+      "10": "1"
+    }
+  },
+  {
+    "task_id": "T04",
+    "title": "P20_C5_10_WithChange",
+    "price": 20,
+    "coins": [
+      5,
+      10
+    ],
+    "has_change": true,
+    "num_states": 4,
+    "flip_flops": 2,
+    "gates_with_dc": 14,
+    "gates_no_dc": 14,
+    "gate_breakdown_with_dc": {
+      "NOT": 3,
+      "AND": 8,
+      "OR": 3
+    },
+    "total_inputs_with_dc": 29,
+    "total_inputs_no_dc": 29,
+    "max_fan_in": 3,
+    "depth": 3,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(~Q1 & X0) | (~Q1 & Q0) | (Q1 & ~Q0 & ~X0)",
+      "D0": "(~Q0 & ~X0) | (~Q1 & Q0 & X0)",
+      "REL": "(Q1 & X0) | (Q1 & Q0)",
+      "CHG0": "Q1 & Q0 & X0"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & X0) | (~Q1 & Q0) | (Q1 & ~Q0 & ~X0)",
+      "D0": "(~Q0 & ~X0) | (~Q1 & Q0 & X0)",
+      "REL": "(Q1 & X0) | (Q1 & Q0)",
+      "CHG0": "Q1 & Q0 & X0"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10",
+      "S15": "11"
+    },
+    "coin_encoding": {
+      "5": "0",
+      "10": "1"
+    }
+  },
+  {
+    "task_id": "T05",
+    "title": "P15_C10_20_NoChange",
+    "price": 15,
+    "coins": [
+      10,
+      20
+    ],
+    "has_change": false,
+    "num_states": 2,
+    "flip_flops": 1,
+    "gates_with_dc": 4,
+    "gates_no_dc": 4,
+    "gate_breakdown_with_dc": {
+      "NOT": 2,
+      "OR": 1,
+      "AND": 1
+    },
+    "total_inputs_with_dc": 6,
+    "total_inputs_no_dc": 6,
+    "max_fan_in": 2,
+    "depth": 2,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0"
+    },
+    "equations_no_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0"
+    },
+    "state_encoding": {
+      "S0": "0",
+      "S10": "1"
+    },
+    "coin_encoding": {
+      "10": "0",
+      "20": "1"
+    }
+  },
+  {
+    "task_id": "T06",
+    "title": "P15_C10_20_WithChange",
+    "price": 15,
+    "coins": [
+      10,
+      20
+    ],
+    "has_change": true,
+    "num_states": 2,
+    "flip_flops": 1,
+    "gates_with_dc": 6,
+    "gates_no_dc": 6,
+    "gate_breakdown_with_dc": {
+      "NOT": 2,
+      "OR": 2,
+      "AND": 2
+    },
+    "total_inputs_with_dc": 10,
+    "total_inputs_no_dc": 10,
+    "max_fan_in": 2,
+    "depth": 2,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0",
+      "CHG1": "Q0 & X0",
+      "CHG0": "X0 | Q0"
+    },
+    "equations_no_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0",
+      "CHG1": "Q0 & X0",
+      "CHG0": "X0 | Q0"
+    },
+    "state_encoding": {
+      "S0": "0",
+      "S10": "1"
+    },
+    "coin_encoding": {
+      "10": "0",
+      "20": "1"
+    }
+  },
+  {
+    "task_id": "T07",
+    "title": "P20_C10_20_NoChange",
+    "price": 20,
+    "coins": [
+      10,
+      20
+    ],
+    "has_change": false,
+    "num_states": 2,
+    "flip_flops": 1,
+    "gates_with_dc": 4,
+    "gates_no_dc": 4,
+    "gate_breakdown_with_dc": {
+      "NOT": 2,
+      "OR": 1,
+      "AND": 1
+    },
+    "total_inputs_with_dc": 6,
+    "total_inputs_no_dc": 6,
+    "max_fan_in": 2,
+    "depth": 2,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0"
+    },
+    "equations_no_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0"
+    },
+    "state_encoding": {
+      "S0": "0",
+      "S10": "1"
+    },
+    "coin_encoding": {
+      "10": "0",
+      "20": "1"
+    }
+  },
+  {
+    "task_id": "T08",
+    "title": "P20_C10_20_WithChange",
+    "price": 20,
+    "coins": [
+      10,
+      20
+    ],
+    "has_change": true,
+    "num_states": 2,
+    "flip_flops": 1,
+    "gates_with_dc": 5,
+    "gates_no_dc": 5,
+    "gate_breakdown_with_dc": {
+      "NOT": 2,
+      "OR": 1,
+      "AND": 2
+    },
+    "total_inputs_with_dc": 8,
+    "total_inputs_no_dc": 8,
+    "max_fan_in": 2,
+    "depth": 2,
+    "sequences_tested": 62,
+    "steps_tested": 258,
+    "passed": true,
+    "equations_with_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0",
+      "CHG0": "Q0 & X0"
+    },
+    "equations_no_dc": {
+      "D0": "~Q0 & ~X0",
+      "REL": "X0 | Q0",
+      "CHG0": "Q0 & X0"
+    },
+    "state_encoding": {
+      "S0": "0",
+      "S10": "1"
+    },
+    "coin_encoding": {
+      "10": "0",
+      "20": "1"
+    }
+  },
+  {
+    "task_id": "T09",
+    "title": "P15_C0_5_10_Idle_NoChange",
+    "price": 15,
+    "coins": [
+      0,
+      5,
+      10
+    ],
+    "has_change": false,
+    "num_states": 3,
+    "flip_flops": 2,
+    "gates_with_dc": 15,
+    "gates_no_dc": 15,
+    "gate_breakdown_with_dc": {
+      "AND": 8,
+      "NOT": 4,
+      "OR": 3
+    },
+    "total_inputs_with_dc": 32,
+    "total_inputs_no_dc": 44,
+    "max_fan_in": 3,
+    "depth": 3,
+    "sequences_tested": 363,
+    "steps_tested": 1641,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(Q0 & X0) | (~Q1 & ~Q0 & X1) | (Q1 & ~X1 & ~X0)",
+      "D0": "(Q0 & ~X1 & ~X0) | (~Q1 & ~Q0 & X0)",
+      "REL": "(Q0 & X1) | (Q1 & X0) | (Q1 & X1)"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & ~Q0 & X1 & ~X0) | (~Q1 & Q0 & ~X1 & X0) | (Q1 & ~Q0 & ~X1 & ~X0)",
+      "D0": "(~Q1 & ~Q0 & ~X1 & X0) | (~Q1 & Q0 & ~X1 & ~X0)",
+      "REL": "(~Q1 & Q0 & X1 & ~X0) | (Q1 & ~Q0 & ~X1 & X0) | (Q1 & ~Q0 & X1 & ~X0)"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10"
+    },
+    "coin_encoding": {
+      "0": "00",
+      "5": "01",
+      "10": "10"
+    }
+  },
+  {
+    "task_id": "T10",
+    "title": "P20_C0_5_10_Idle_WithChange",
+    "price": 20,
+    "coins": [
+      0,
+      5,
+      10
+    ],
+    "has_change": true,
+    "num_states": 4,
+    "flip_flops": 2,
+    "gates_with_dc": 17,
+    "gates_no_dc": 17,
+    "gate_breakdown_with_dc": {
+      "NOT": 4,
+      "AND": 10,
+      "OR": 3
+    },
+    "total_inputs_with_dc": 40,
+    "total_inputs_no_dc": 46,
+    "max_fan_in": 4,
+    "depth": 3,
+    "sequences_tested": 363,
+    "steps_tested": 1641,
+    "passed": true,
+    "equations_with_dc": {
+      "D1": "(~Q1 & X1) | (~Q1 & Q0 & X0) | (Q1 & ~X1 & ~X0) | (Q1 & ~Q0 & X0)",
+      "D0": "(~Q0 & X0) | (Q0 & ~X1 & ~X0) | (~Q1 & Q0 & ~X0)",
+      "REL": "(Q1 & X1) | (Q1 & Q0 & X0)",
+      "CHG0": "Q1 & Q0 & X1"
+    },
+    "equations_no_dc": {
+      "D1": "(~Q1 & X1 & ~X0) | (Q1 & ~X1 & ~X0) | (Q1 & ~Q0 & ~X1) | (~Q1 & Q0 & ~X1 & X0)",
+      "D0": "(~Q0 & ~X1 & X0) | (Q0 & ~X1 & ~X0) | (~Q1 & Q0 & ~X0)",
+      "REL": "(Q1 & X1 & ~X0) | (Q1 & Q0 & ~X1 & X0)",
+      "CHG0": "Q1 & Q0 & X1 & ~X0"
+    },
+    "state_encoding": {
+      "S0": "00",
+      "S5": "01",
+      "S10": "10",
+      "S15": "11"
+    },
+    "coin_encoding": {
+      "0": "00",
+      "5": "01",
+      "10": "10"
+    }
+  }
+]

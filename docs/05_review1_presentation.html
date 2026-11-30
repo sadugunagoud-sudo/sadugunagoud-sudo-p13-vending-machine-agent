@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>P13 Review 1 Presentation (5 Slides)</title>
+<style>
+  @page { size: 11in 6.1875in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #e2e8f0; color: #0f172a; }
+  .slide { width: 11in; height: 6.1875in; background: #ffffff; margin: 14px auto; padding: 0.42in 0.55in 0.5in 0.55in; position: relative; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 18px rgba(15,23,42,0.12); page-break-after: always; overflow: hidden; }
+  @media print { body { background: #fff; } .slide { margin: 0; box-shadow: none; } }
+  .slide-header { border-bottom: 2.5px solid #1d4ed8; padding-bottom: 8px; margin-bottom: 10px; }
+  .slide-kicker { font-size: 10pt; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; }
+  h2 { font-size: 21pt; margin: 2px 0 0 0; color: #0f172a; }
+  .slide-body { flex: 1; font-size: 12.2pt; line-height: 1.42; overflow: hidden; }
+  .slide-body ul { margin: 6px 0; padding-left: 20px; }
+  .slide-body li { margin-bottom: 5px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 11px 14px; }
+  .card h3 { margin: 0 0 6px 0; font-size: 12.5pt; color: #1e3a8a; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  .svg-fit svg { max-width: 100%; max-height: 3.4in; height: auto; display: block; margin: 0 auto; }
+  code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  .badge-pass { background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }
+  .badge-fail { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }
+  .slide-footer { border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 9.5pt; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-kicker">Review 1 — Problem, Literature &amp; Baseline</div>
+            <h2>P13: Vending Machine FSM Agent — Problem &amp; Goal</h2>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Problem Statement</h3>
+                <ul>
+                  <li>Coin vending controllers are classic <b>Mealy FSMs</b> (outputs depend on state + coin).</li>
+                  <li>Goal: Translate plain-English specs into verified <b>gate-level circuits</b> in Python (no HDL).</li>
+                  <li>Repair failing designs via bounded feedback (<b>max 3 attempts</b>).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Classic Mealy Errors Targeted</h3>
+                <ul>
+                  <li>Item released at wrong total / missing transitions</li>
+                  <li>Machine not reset to <code>S0</code> after release</li>
+                  <li>Overpayment &amp; change-return mishandling</li>
+                  <li><b>Output one clock late</b> (Moore confusion)</li>
+                </ul>
+              </div>
+            </div></div>
+          <div class="slide-footer">
+            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Slide 1 / 5</span>
+          </div>
+        </section>
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-kicker">Review 1 — Problem, Literature &amp; Baseline</div>
+            <h2>Literature Gap (14 Prior Works) &amp; Project Novelty</h2>
+          </div>
+          <div class="slide-body">
+            <table>
+              <thead><tr><th>Cluster</th><th>Representative Papers</th><th>What They Leave Open (Gap)</th></tr></thead>
+              <tbody>
+                <tr><td>RTL Generators</td><td>VeriGen (2023), Chip-Chat (2023), RTLCoder (2025)</td><td>Require Verilog/EDA tools; no non-HDL gate simulator or repair loop.</td></tr>
+                <tr><td>RTL Benchmarks</td><td>VerilogEval (2023), RTLLM (2024), LLM-FSM (2026)</td><td>Evaluate HDL Pass@k; no Quine-McCluskey gate vs hand design comparison.</td></tr>
+                <tr><td>Repair &amp; Test Agents</td><td>AutoChip (2024), RTLFixer (2024), VerilogCoder (2024), VeriAssist (2024)</td><td>Fix syntax or use sampled RTL logs; no exhaustive length-5 Mealy sequence oracle.</td></tr>
+                <tr><td>Test/Assertion LLMs</td><td>AssertLLM (2024), Bhandari et al. (2024)</td><td>AI writes assertions/tests; P13 uses strictly <b>hand-written</b> reference oracle.</td></tr>
+              </tbody>
+            </table>
+            <div class="card" style="margin-top:10px;">
+              <h3>Our Novelty</h3>
+              Pure-Python, HDL-free pipeline combining an independent arithmetic oracle, Quine-McCluskey gate synthesis with don't-care cost tracking, and 5-category Mealy trace diagnosis.
+            </div></div>
+          <div class="slide-footer">
+            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Slide 2 / 5</span>
+          </div>
+        </section>
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-kicker">Review 1 — Problem, Literature &amp; Baseline</div>
+            <h2>System Architecture &amp; Independent Verification</h2>
+          </div>
+          <div class="slide-body">
+            <div class="svg-fit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="760" height="250" fill="#ffffff" rx="6"/>
+  <rect x="16" y="26" width="124" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="78" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1e3a8a">Plain-English</text>
+  <text x="78" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#1e40af">Task Request</text>
+
+  <rect x="172" y="26" width="126" height="58" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+  <text x="235" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#14532d">AI Model API</text>
+  <text x="235" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#166534">Drafts State Table</text>
+
+  <rect x="330" y="26" width="126" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="393" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">Table Checker</text>
+  <text x="393" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">Missing Transitions</text>
+
+  <rect x="488" y="26" width="128" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="552" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">QM Circuit Builder</text>
+  <text x="552" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">DFF + Gate Netlist</text>
+
+  <rect x="644" y="26" width="102" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="695" y="51" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">Python Gate</text>
+  <text x="695" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#475569">Simulator</text>
+
+  <rect x="488" y="138" width="258" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="617" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#78350f">Independent Exhaustive Tester</text>
+  <text x="617" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#92400e">Hand-Written Reference Oracle (&lt;=5 Coins)</text>
+
+  <rect x="172" y="138" width="258" height="62" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="301" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#7f1d1d">Repair Loop (Max 3 Attempts)</text>
+  <text x="301" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#991b1b">Failing Coin Sequence + Trace + Category</text>
+
+  <rect x="16" y="138" width="124" height="62" rx="6" fill="#ecfeff" stroke="#0e7490" stroke-width="1.6"/>
+  <text x="78" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#164e63">Logs &amp; Metrics</text>
+  <text x="78" y="179" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#155e75">FF / Gate / SVG</text>
+
+  <line x1="140" y1="55" x2="170" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="298" y1="55" x2="328" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="456" y1="55" x2="486" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="616" y1="55" x2="642" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="695" y1="84" x2="695" y2="136" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="488" y1="169" x2="432" y2="169" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 235 138 L 235 86" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 552 200 L 552 224 L 78 224 L 78 202" fill="none" stroke="#0e7490" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="315" y="238" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#0e7490">PASS (or Cap Exhausted) -> Report Verification, Gate Count &amp; State Diagrams</text>
+</svg></div>
+            <ul>
+              <li><b>Rule 3 Compliance:</b> <code>VendingReferenceModel</code> and exhaustive <code>tester.py</code> are written by hand &mdash; the AI never grades its own output.</li>
+              <li><b>Gate-Level Execution:</b> State tables compile via Quine-McCluskey into D-FF + AND/OR/NOT netlists evaluated cycle-by-cycle.</li>
+            </ul></div>
+          <div class="slide-footer">
+            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Slide 3 / 5</span>
+          </div>
+        </section>
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-kicker">Review 1 — Problem, Literature &amp; Baseline</div>
+            <h2>Baseline Correctness (Verified Hand Reference &amp; T01)</h2>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="svg-fit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arrow-vend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="760" height="460" fill="#ffffff" rx="8"/>
+<text x="380.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">T01: P15_C5_10_NoChange</text>
+<text x="380.0" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Price=15 | Coins=[5, 10] | Change Return=No | Format: coin / release</text>
+<line x1="295.0" y1="108.0" x2="342.0" y2="108.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="100.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563eb">reset</text>
+<path d="M 389.2 141.9 Q 383.5 246.0 474.9 290.5" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="372.8" y="225.1" width="56.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="400.8" y="238.1" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">5 / 0</text>
+<path d="M 355.2 132.9 Q 262.2 180.0 269.5 281.5" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="252.3" y="179.6" width="56.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="280.3" y="192.6" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">10 / 0</text>
+<path d="M 467.2 314.0 Q 380.0 294.0 295.8 314.0" fill="none" stroke="#334155" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="352.8" y="290.0" width="56.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="380.8" y="303.0" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#334155">5 / 0</text>
+<path d="M 492.0 284.1 Q 497.8 180.0 406.3 135.5" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arrow-vend)"/>
+<rect x="452.4" y="180.9" width="56.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="480.4" y="193.9" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">10 / 1</text>
+<path d="M 283.6 293.1 Q 376.5 246.0 369.3 144.5" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arrow-vend)"/>
+<rect x="303.4" y="226.4" width="110.0" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="358.4" y="239.4" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">5 / 1 | 10 / 1</text>
+<circle cx="380.0" cy="108.0" r="34.0" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="380.0" cy="108.0" r="29.0" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+<text x="380.0" y="113.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S0</text>
+<circle cx="501.2" cy="318.0" r="34.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<text x="501.2" y="323.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S5</text>
+<circle cx="258.8" cy="318.0" r="34.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<text x="258.8" y="323.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">S10</text>
+</svg></div>
+              <div>
+                <div class="card">
+                  <h3>T01 Hand Baseline (Price 15, Coins 5/10)</h3>
+                  <ul>
+                    <li>3 States (<code>S0, S5, S10</code>) &rarr; <b>2 D-Flip-Flops</b></li>
+                    <li>With don't-cares: <code>REL = Q1 | (Q0 &amp; X0)</code></li>
+                    <li>Cost: <b>9 gates / 17 inputs</b> (vs 10 gates / 21 inputs no-DC)</li>
+                    <li>Verified on all <b>62 sequences</b> (258 clock steps): <span class="badge-pass">PASS</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div></div>
+          <div class="slide-footer">
+            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Slide 4 / 5</span>
+          </div>
+        </section>
+        <section class="slide">
+          <div class="slide-header">
+            <div class="slide-kicker">Review 1 — Problem, Literature &amp; Baseline</div>
+            <h2>Fixed 10-Task Protocol, Metrics &amp; Timeline Plan</h2>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>10-Task Fixed Benchmark</h3>
+                <ul>
+                  <li>Prices: <b>15</b> and <b>20</b> units</li>
+                  <li>Coins: <b>{5, 10}</b>, <b>{10, 20}</b>, and <b>{0, 5, 10}</b> (idle hold)</li>
+                  <li>Change Return Extension: 5 tasks without, 5 tasks with</li>
+                  <li>Protocol: <b>3 runs per task</b> (30 trials total)</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Planned Evaluation Metrics</h3>
+                <ul>
+                  <li>AI Alone (Attempt 0) vs Full Agent (&le;3 repairs) Pass Rate</li>
+                  <li>Flip-Flop &amp; Gate Count vs Hand Baselines</li>
+                  <li>Distribution across the 5 Mealy Error Classes</li>
+                  <li>Next Milestone: Full agent runs + IEEE paper draft</li>
+                </ul>
+              </div>
+            </div></div>
+          <div class="slide-footer">
+            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Slide 5 / 5</span>
+          </div>
+        </section>
+</body>
+</html>

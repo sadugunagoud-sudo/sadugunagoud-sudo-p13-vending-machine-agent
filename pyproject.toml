@@ -1,0 +1,9 @@
+[project]
+name = "p13-vending-machine-fsm-agent"
+version = "1.0.0"
+description = "Digital Electronics Agentic AI Mini Project Programme - P13: Vending Machine FSM Agent"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
