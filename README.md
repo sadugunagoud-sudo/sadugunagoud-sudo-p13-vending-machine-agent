@@ -12,14 +12,15 @@ Pure-Python, HDL-free Mealy Finite-State Machine synthesis, gate-level simulatio
 ## 1. Quick Start (Zero External Dependencies)
 Requires **Python 3.10+** (standard library only; no `pip install` needed).
 
-### Interactive Presentation Website (1-Click)
-Double-click `start_website.bat` (or run `python3 web_app.py`) to launch the local web dashboard at `http://127.0.0.1:8765`, featuring one-click unit tests, baseline verification, fault-repair demos, live Gemini agent runs, an interactive coin & D-flip-flop waveform simulator, and clickable IEEE paper & presentation PDFs.
+### Interactive Presentation Website (Local + GitHub Pages)
+- **Local Interactive Dashboard:** Double-click `start_website.bat` (or run `python3 web_app.py`) to open `http://127.0.0.1:8765`, featuring live unit test execution, baseline verification, 3-attempt fault-repair demos, live Gemini agent runs, interactive gate simulation, and submission PDFs.
+- **GitHub Pages (Static Web Version):** Opening root `index.html` via GitHub Pages (`https://sadugunagoud-sudo.github.io/sadugunagoud-sudo-p13-vending-machine-agent/`) runs the interactive gate simulator, 50 fault-repair traces, 30/30 Gemini benchmark data, diagrams, and documents directly in the browser. (Rebuild root `index.html` after data updates with `python3 web_app.py --build-pages`.)
 
 ### Command-Line Interface
 ```powershell
 cd C:\Users\sadashiv\.gemini\antigravity\scratch\p13_vending_machine_agent
 
-# 1. Run all 16 automated unit tests
+# 1. Run all 23 automated unit tests
 python3 run_all.py test
 
 # 2. Verify all 10 hand-designed baselines, QM gate counts & fault-injection self-tests
@@ -59,7 +60,8 @@ python3 -m src.build_docs
 | `src/logger.py` | JSONL audit logger recording model name, version, attempts, gate/FF counts, and traces |
 | `src/run_experiments.py` | Fixed-protocol runner for baselines, fault-injection validation, and 3-run live AI benchmarks |
 | `src/build_docs.py` | Generates IEEE paper PDF, Review 1/2/Final presentation PDFs, and 1-page problem statement PDF |
-| `tests/` | 16 automated unit tests (`unittest`) |
+| `tests/` | 23 automated unit tests (`unittest`) |
+| `index.html` | Self-contained static interactive dashboard for GitHub Pages (synced with `web/index.html`) |
 | `results/` | Verified baseline CSV/JSON summaries, fault-injection report, and SVG diagrams/waveforms |
 | `docs/` | All programme deliverables (problem statement, 14-paper literature table, slides, AI declaration, contributions) |
 | `paper/` | IEEE Conference Paper (`ieee_conference_paper.tex`, `references.bib`, `P13_IEEE_Conference_Paper.pdf`) |

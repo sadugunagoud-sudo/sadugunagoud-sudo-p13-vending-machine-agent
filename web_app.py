@@ -13,6 +13,7 @@ import json
 import mimetypes
 import os
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.parse
@@ -110,6 +111,10 @@ def build_task_details_payload(task_id: str) -> Dict[str, Any]:
         "state_table": table.to_dict(),
         "state_encoding": synth_dc.netlist.metadata["state_encoding"],
         "coin_encoding": synth_dc.netlist.metadata["coin_encoding"],
+        "state_vars": list(synth_dc.state_vars),
+        "input_vars": list(synth_dc.input_vars),
+        "change_unit": synth_dc.change_unit,
+        "change_bit_width": synth_dc.change_bit_width,
         "equations_with_dc": {k: v.expression for k, v in synth_dc.equations.items()},
         "equations_no_dc": {k: v.expression for k, v in synth_ndc.equations.items()},
         "metrics_with_dc": synth_dc.metrics.to_dict(),
@@ -212,14 +217,19 @@ def run_unit_tests_action() -> Dict[str, Any]:
     }
 
 
-def run_demo_repair_action(task_id: str, fault_name: str, repairs_needed: int = 1) -> Dict[str, Any]:
+def run_demo_repair_action(
+    task_id: str,
+    fault_name: str,
+    repairs_needed: int = 1,
+    log_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
     tmap = _task_map()
     if task_id not in tmap:
         raise ValueError(f"Unknown task_id: {task_id}")
     task = tmap[task_id]
     fault_cat = ErrorCategory(fault_name)
     provider = FaultInjectionTestProvider(initial_fault=fault_cat, repairs_needed=repairs_needed)
-    logger = RunLogger(PROJECT_ROOT / "logs" / "web_demo")
+    logger = RunLogger(log_dir or (PROJECT_ROOT / "logs" / "web_demo"))
     agent = VendingMachineFSMAgent(provider=provider, logger=logger, max_repair_attempts=3)
     res = agent.run_task(task, run_index=1)
 
@@ -303,6 +313,86 @@ def run_live_gemini_action(task_id: str, api_key: Optional[str]) -> Dict[str, An
     }
 
 
+def _collect_unittest_names() -> List[str]:
+    """List discovered unit tests cleanly without executing them recursively."""
+    loader = unittest.TestLoader()
+    suite = loader.discover(start_dir=str(PROJECT_ROOT / "tests"), pattern="test_*.py")
+    names: List[str] = []
+
+    def _walk(node: unittest.TestSuite | unittest.TestCase) -> None:
+        if isinstance(node, unittest.TestSuite):
+            for child in node:
+                _walk(child)
+        else:
+            names.append(node.id())
+
+    _walk(suite)
+    return names
+
+
+STATIC_FAULT_MODES = (
+    "output_one_clock_late",
+    "overpayment_mishandled",
+    "not_reset_after_release",
+    "wrong_total_release",
+    "missing_transitions",
+)
+
+
+def build_static_bundle() -> Dict[str, Any]:
+    """Build self-contained static JSON bundle for GitHub Pages / offline hosting."""
+    overview = build_overview_payload()
+    overview["env_has_gemini_key"] = False
+
+    task_ids = [t["task_id"] for t in overview["tasks"]]
+    task_details = {tid: build_task_details_payload(tid) for tid in task_ids}
+
+    demo_repairs: Dict[str, Any] = {}
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        tmp_log_dir = Path(tmp_dir)
+        for tid in task_ids:
+            for fault_name in STATIC_FAULT_MODES:
+                entry = run_demo_repair_action(tid, fault_name, repairs_needed=1, log_dir=tmp_log_dir)
+                # Strip redundant large SVG string; browser renders SVG cleanly from state_table
+                entry.pop("state_diagram_svg", None)
+                demo_repairs[f"{tid}:{fault_name}"] = entry
+
+    test_names = _collect_unittest_names()
+    return {
+        "overview": overview,
+        "task_details": task_details,
+        "demo_repairs": demo_repairs,
+        "unit_tests": {
+            "tests_run": len(test_names),
+            "test_names": test_names,
+        },
+    }
+
+
+def export_static_site(template_path: Optional[Path] = None) -> Path:
+    """Embed fresh static bundle into web/index.html and sync root index.html for GitHub Pages."""
+    src_html_path = template_path or (WEB_DIR / "index.html")
+    html_text = src_html_path.read_text(encoding="utf-8")
+
+    marker_start = '<script id="static-p13-data" type="application/json">'
+    marker_end = "</script>"
+    s_idx = html_text.find(marker_start)
+    if s_idx == -1:
+        raise ValueError(f"Missing {marker_start} placeholder in {src_html_path}")
+    e_idx = html_text.find(marker_end, s_idx + len(marker_start))
+    if e_idx == -1:
+        raise ValueError(f"Missing closing {marker_end} for static-p13-data in {src_html_path}")
+
+    bundle_json = json.dumps(build_static_bundle(), separators=(",", ":")).replace("<", "\\u003c")
+    updated_html = html_text[: s_idx + len(marker_start)] + bundle_json + html_text[e_idx:]
+
+    root_index = PROJECT_ROOT / "index.html"
+    web_index = WEB_DIR / "index.html"
+    root_index.write_text(updated_html, encoding="utf-8")
+    web_index.write_text(updated_html, encoding="utf-8")
+    return root_index
+
+
 class P13WebHandler(BaseHTTPRequestHandler):
     """HTTP request handler serving the P13 dashboard and verification APIs."""
 
@@ -336,14 +426,39 @@ class P13WebHandler(BaseHTTPRequestHandler):
         data = json.loads(raw)
         return data if isinstance(data, dict) else {}
 
+    def _serve_project_file(self, rel_part: str) -> None:
+        clean_rel = urllib.parse.unquote(rel_part).lstrip("/")
+        target = (PROJECT_ROOT / clean_rel).resolve()
+        allowed_roots = [
+            (PROJECT_ROOT / "docs").resolve(),
+            (PROJECT_ROOT / "paper").resolve(),
+            (PROJECT_ROOT / "results").resolve(),
+            (PROJECT_ROOT / "logs").resolve(),
+            (PROJECT_ROOT / "tasks").resolve(),
+        ]
+        if not any(target.is_relative_to(ar) for ar in allowed_roots) or not target.is_file():
+            self._send_json({"error": "File not found"}, status=404)
+            return
+        ctype, _ = mimetypes.guess_type(str(target))
+        if target.suffix.lower() in (".md", ".jsonl", ".bib", ".tex", ".csv"):
+            ctype = "text/plain; charset=utf-8"
+        elif target.suffix.lower() == ".svg":
+            ctype = "image/svg+xml"
+        self._send_bytes(target.read_bytes(), ctype or "application/octet-stream")
+
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
 
         try:
             if path in ("/", "/index.html"):
-                html_bytes = (WEB_DIR / "index.html").read_bytes()
-                self._send_bytes(html_bytes, "text/html; charset=utf-8")
+                root_html = PROJECT_ROOT / "index.html"
+                html_path = root_html if root_html.exists() else (WEB_DIR / "index.html")
+                self._send_bytes(html_path.read_bytes(), "text/html; charset=utf-8")
+                return
+
+            if path == "/web/index.html":
+                self._send_bytes((WEB_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
                 return
 
             if path == "/api/overview":
@@ -357,24 +472,11 @@ class P13WebHandler(BaseHTTPRequestHandler):
                 return
 
             if path.startswith("/files/"):
-                rel_part = urllib.parse.unquote(path[len("/files/") :])
-                target = (PROJECT_ROOT / rel_part).resolve()
-                allowed_roots = [
-                    (PROJECT_ROOT / "docs").resolve(),
-                    (PROJECT_ROOT / "paper").resolve(),
-                    (PROJECT_ROOT / "results").resolve(),
-                    (PROJECT_ROOT / "logs").resolve(),
-                    (PROJECT_ROOT / "tasks").resolve(),
-                ]
-                if not any(target.is_relative_to(ar) for ar in allowed_roots) or not target.is_file():
-                    self._send_json({"error": "File not found"}, status=404)
-                    return
-                ctype, _ = mimetypes.guess_type(str(target))
-                if target.suffix.lower() in (".md", ".jsonl", ".bib", ".tex", ".csv"):
-                    ctype = "text/plain; charset=utf-8"
-                elif target.suffix.lower() == ".svg":
-                    ctype = "image/svg+xml"
-                self._send_bytes(target.read_bytes(), ctype or "application/octet-stream")
+                self._serve_project_file(path[len("/files/") :])
+                return
+
+            if any(path.startswith(prefix) for prefix in ("/docs/", "/paper/", "/results/", "/logs/", "/tasks/")):
+                self._serve_project_file(path)
                 return
 
             self._send_json({"error": f"Unknown route: {path}"}, status=404)
@@ -458,5 +560,10 @@ if __name__ == "__main__":
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--build-pages", action="store_true", help="Build static root index.html for GitHub Pages and exit")
     args = parser.parse_args()
-    run_server(host=args.host, port=args.port, open_browser=not args.no_browser)
+    if args.build_pages:
+        out = export_static_site()
+        print(f"Built self-contained GitHub Pages site: {out} ({out.stat().st_size} bytes)")
+    else:
+        run_server(host=args.host, port=args.port, open_browser=not args.no_browser)
