@@ -12,6 +12,10 @@ Pure-Python, HDL-free Mealy Finite-State Machine synthesis, gate-level simulatio
 ## 1. Quick Start (Zero External Dependencies)
 Requires **Python 3.10+** (standard library only; no `pip install` needed).
 
+### Interactive Presentation Website (1-Click)
+Double-click `start_website.bat` (or run `python3 web_app.py`) to launch the local web dashboard at `http://127.0.0.1:8765`, featuring one-click unit tests, baseline verification, fault-repair demos, live Gemini agent runs, an interactive coin & D-flip-flop waveform simulator, and clickable IEEE paper & presentation PDFs.
+
+### Command-Line Interface
 ```powershell
 cd C:\Users\sadashiv\.gemini\antigravity\scratch\p13_vending_machine_agent
 
