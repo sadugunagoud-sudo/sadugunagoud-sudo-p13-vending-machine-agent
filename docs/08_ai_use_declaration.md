@@ -27,5 +27,7 @@ We formally declare that:
 
 | # | Full Name | Roll / Student ID | Role | Signature | Date |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Sadashiv Gunagoud | `1DT25EC113` | Simulator, Reference Oracle, Tester & Repair Agent | _____________________ | `__/__/2026` |
-| 2 | Mohammad Fayaz | `1DT25EC083` | Quine-McCluskey Minimizer, Hand Baselines, Diagrams & IEEE Paper | _____________________ | `__/__/2026` |
+| 1 | Sadashiv Gunagoud | `1DT25EC113` | Gate-Level Simulator, Reference Oracle & Exhaustive Tester | _____________________ | `__/__/2026` |
+| 2 | Mohammad Fayaz | `1DT25EC083` | Quine-McCluskey Minimizer, Circuit Builder & Hand Baselines | _____________________ | `__/__/2026` |
+| 3 | Nandish K | `1DT25EC088` | Diagnostic Repair Agent, LLM Client, Fault Suite & Benchmarking | _____________________ | `__/__/2026` |
+| 4 | Manoj TN | `1DT25EC081` | Interactive Web Dashboard, Diagrams, Literature Survey & IEEE Paper | _____________________ | `__/__/2026` |

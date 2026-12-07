@@ -25,7 +25,7 @@
   code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
   .badge-pass { background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }
   .badge-fail { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }
-  .slide-footer { border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 9.5pt; color: #64748b; display: flex; justify-content: space-between; }
+  .slide-footer { border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 8.3pt; color: #64748b; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -54,9 +54,21 @@
                   <li><b>Output one clock late</b> (Moore confusion)</li>
                 </ul>
               </div>
+            </div>
+            <div class="card" style="margin-top:10px; padding:8px 12px;">
+              <h3 style="margin-bottom:4px;">Team 17 Members &amp; Contributions (DSATM &mdash; Dept. of ECE, 25% Each)</h3>
+              <table style="margin-top:2px; font-size:8.6pt;">
+                <thead><tr><th>Member (USN)</th><th>Primary Modules &amp; Deliverables Owned</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Sadashiv Gunagoud (1DT25EC113)</b></td><td>Gate-Level Simulator, Hand Reference Oracle, Exhaustive Tester &amp; Completeness Checker</td></tr>
+                  <tr><td><b>Mohammad Fayaz (1DT25EC083)</b></td><td>Quine-McCluskey Minimizer, Circuit Builder, 10 Hand Baselines &amp; Task Suite</td></tr>
+                  <tr><td><b>Nandish K (1DT25EC088)</b></td><td>Diagnostic Repair Agent, Multi-Provider LLM Client, Fault-Injection Suite &amp; Benchmarking</td></tr>
+                  <tr><td><b>Manoj TN (1DT25EC081)</b></td><td>Interactive Web Dashboard, SVG Diagrams/Waveforms, 14-Paper Survey, IEEE Paper &amp; Slides</td></tr>
+                </tbody>
+              </table>
             </div></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 1 / 8</span>
           </div>
         </section>
@@ -80,7 +92,7 @@
               Pure-Python, HDL-free pipeline combining an independent arithmetic oracle, Quine-McCluskey gate synthesis with don't-care cost tracking, and 5-category Mealy trace diagnosis.
             </div></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 2 / 8</span>
           </div>
         </section>
@@ -147,7 +159,7 @@
               <li><b>Gate-Level Execution:</b> State tables compile via Quine-McCluskey into D-FF + AND/OR/NOT netlists evaluated cycle-by-cycle.</li>
             </ul></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 3 / 8</span>
           </div>
         </section>
@@ -171,7 +183,7 @@
 <tr><td>T10</td><td>P20 [0, 5, 10] Chg</td><td>4</td><td>2</td><td>17 / 17</td><td>363</td><td><span class='badge-pass'>PASS</span></td></tr></tbody>
             </table></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 4 / 8</span>
           </div>
         </section>
@@ -329,7 +341,7 @@
             </div>
             <p style="margin-top:6px;">Gate simulator preserves true Mealy combinational timing: <code>REL=1</code> and <code>CHG=5</code> assert on the exact coin clock cycle.</p></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 5 / 8</span>
           </div>
         </section>
@@ -352,7 +364,7 @@
               <li><b>100% (6/6)</b> exact classification across all 5 P13 error modes; F06 halted cleanly at max-3 repair cap.</li>
             </ul></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 6 / 8</span>
           </div>
         </section>
@@ -381,23 +393,34 @@
               </div>
             </div></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 7 / 8</span>
           </div>
         </section>
         <section class="slide">
           <div class="slide-header">
             <div class="slide-kicker">Review 2 — Implementation, Verification &amp; Demo</div>
-            <h2>Error Taxonomy &amp; Reproducibility Readiness</h2>
+            <h2>Error Taxonomy, Team Contributions &amp; Reproducibility</h2>
           </div>
           <div class="slide-body">
-            <ul>
-              <li><b>Unit Test Coverage:</b> 16 automated tests covering combinational/DFF/JKFF/TFF simulation, DAG checks, QM exactness, oracle, tester, and repair cap.</li>
-              <li><b>Zero Dependencies:</b> Pure Python 3.10+ standard library guarantees clean peer reproducibility.</li>
-              <li><b>Structured Audit Trail:</b> Every attempt logs prompt, AI model name/version, failing sequence, and gate counts to <code>logs/agent_runs.jsonl</code>.</li>
-            </ul></div>
+            <ul style="font-size:10.6pt; margin-bottom:6px;">
+              <li><b>Unit Test Coverage:</b> Automated tests covering combinational/DFF/JKFF/TFF simulation, DAG checks, QM exactness, oracle, tester, repair cap &amp; web dashboard.</li>
+              <li><b>Zero Dependencies &amp; Audit Trail:</b> Pure Python 3.10+ stdlib reproducibility with structured JSONL logs in <code>logs/agent_runs.jsonl</code>.</li>
+            </ul>
+            <div class="card" style="padding:8px 12px;">
+              <h3 style="margin-bottom:4px;">Team 17 Individual Contributions (25% Share Each)</h3>
+              <table style="margin-top:2px; font-size:8.5pt;">
+                <thead><tr><th>Member (USN)</th><th>Modules Owned</th><th>Verification &amp; Viva Responsibility</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Sadashiv Gunagoud (1DT25EC113)</b></td><td><code>simulator.py</code>, <code>reference_model.py</code>, <code>coin_generator.py</code>, <code>tester.py</code>, <code>state_table_checker.py</code></td><td>Hand-written oracle, Mealy gate simulator, DAG checks &amp; 5-class fault classifier.</td></tr>
+                  <tr><td><b>Mohammad Fayaz (1DT25EC083)</b></td><td><code>minimizer.py</code>, <code>circuit_builder.py</code>, <code>hand_designs.py</code>, <code>task_set_p13.json</code></td><td>Exact Quine-McCluskey with don't-cares, gate synthesis &amp; 10 hand baselines.</td></tr>
+                  <tr><td><b>Nandish K (1DT25EC088)</b></td><td><code>llm_client.py</code>, <code>agent.py</code>, <code>logger.py</code>, <code>fault_benchmark.py</code>, <code>run_experiments.py</code>, <code>run_all.py</code></td><td>Multi-provider AI API, 3-attempt repair loop, 6 fault demos &amp; 30-trial benchmark.</td></tr>
+                  <tr><td><b>Manoj TN (1DT25EC081)</b></td><td><code>web_app.py</code>, <code>index.html</code>, <code>diagram.py</code>, <code>build_docs.py</code>, <code>docs/</code>, <code>paper/</code></td><td>Web dashboard, SVG diagrams/waveforms, 14-paper survey, IEEE paper &amp; PDFs.</td></tr>
+                </tbody>
+              </table>
+            </div></div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide 8 / 8</span>
           </div>
         </section>

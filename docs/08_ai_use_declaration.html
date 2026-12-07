@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>P13 AI-Use Declaration</title>
+<style>
+  @page { size: letter; margin: 0.6in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #0f172a; margin: 0; }
+  h1 { font-size: 15.5pt; color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 5px; margin: 0 0 10px 0; }
+  h2 { font-size: 11.2pt; color: #1e3a8a; margin: 12px 0 6px 0; }
+  .meta { background: #eff6ff; padding: 8px 12px; border-radius: 6px; font-size: 9.2pt; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
+  ol { padding-left: 18px; margin: 4px 0; }
+  li { margin: 4px 0; }
+</style></head><body>
+  <h1>AI-Use Declaration &mdash; Project P13: Vending Machine FSM Agent</h1>
+  <div class="meta">
+    <b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Team:</b> Team 17 &ndash; Dayananda Sagar Academy of Technology and Management<br/>
+    <b>Repository:</b> https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent
+  </div>
+  <h2>1. Declared AI Models &amp; Versions Used</h2>
+  <table>
+    <thead><tr><th>Role</th><th>AI Model Name &amp; Version</th><th>Purpose</th><th>Verification Method</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Design-under-Test Agent Backend</td>
+        <td>Google Gemini API: <code>gemini-3-flash-preview</code> (runs 1&ndash;23) &amp; <code>gemini-3.5-flash-lite</code> via <code>gemini-flash-lite-latest</code> (runs 24&ndash;30)</td>
+        <td>Reads plain-English vending machine requests, drafts Mealy state tables, and applies repairs from failing traces.</td>
+        <td>Exhaustively verified on every coin sequence up to length 5 against hand-written <code>VendingReferenceModel</code> and cycle-accurate <code>GateLevelSimulator</code> (30/30 runs passed).</td>
+      </tr>
+      <tr>
+        <td>Development &amp; Documentation Assistant</td>
+        <td>Google Antigravity (Gemini)</td>
+        <td>Assisted with project scaffolding, Quine-McCluskey/SVG utilities, unit tests, and IEEE paper/slide templates.</td>
+        <td>Verified via <code>unittest</code> suite, manual code inspection, hand-verified truth tables, and literature citation checks against primary sources.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>2. Independent Verification Compliance (Programme Rule 3 &amp; Rule 8)</h2>
+  <ol>
+    <li><b>No AI Self-Grading:</b> <code>src/reference_model.py</code>, <code>src/coin_generator.py</code>, <code>src/state_table_checker.py</code>, and <code>src/tester.py</code> are deterministic Python implementations independently audited by the team.</li>
+    <li><b>Hand-Designed Baselines:</b> All 10 golden hand designs (<code>src/hand_designs.py</code>) were checked via truth tables, Quine-McCluskey minimization, and exhaustive simulation prior to agent evaluation.</li>
+    <li><b>Honest Reporting:</b> Synthetic fault-injection outputs (<code>results/fault_injection_results.json</code>) are tagged <code>is_synthetic_test=True</code> and separated from live AI benchmark results (<code>results/live_experiments/</code>).</li>
+    <li><b>Authoritative Citations:</b> All 14 references in <code>docs/02_literature_table_and_novelty.md</code> and <code>paper/references.bib</code> were cross-checked against arXiv/IEEE/ACM publications.</li>
+  </ol>
+  <h2>3. Team Member Signatures</h2>
+  <table>
+    <thead><tr><th>#</th><th>Full Name</th><th>USN</th><th>Role</th><th>Signature</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sadashiv Gunagoud</td><td><code>1DT25EC113</code></td><td>Gate-Level Simulator, Reference Oracle &amp; Exhaustive Tester</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>2</td><td>Mohammad Fayaz</td><td><code>1DT25EC083</code></td><td>Quine-McCluskey Minimizer, Circuit Builder &amp; Hand Baselines</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>3</td><td>Nandish K</td><td><code>1DT25EC088</code></td><td>Diagnostic Repair Agent, LLM Client, Fault Suite &amp; Benchmarking</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>4</td><td>Manoj TN</td><td><code>1DT25EC081</code></td><td>Interactive Web Dashboard, Diagrams, Literature Survey &amp; IEEE Paper</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+    </tbody>
+  </table>
+</body></html>

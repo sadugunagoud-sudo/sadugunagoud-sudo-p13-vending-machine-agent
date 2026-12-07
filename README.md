@@ -1,7 +1,7 @@
 # Project P13: Vending Machine FSM Agent
 
 **Digital Electronics — Agentic AI Mini Project Programme (Team 17)**  
-**Team Members:** Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`)  
+**Team Members:** Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`), Nandish K (`1DT25EC088`), Manoj TN (`1DT25EC081`)  
 **Institution:** Dayananda Sagar Academy of Technology and Management  
 **Repository:** https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent  
 

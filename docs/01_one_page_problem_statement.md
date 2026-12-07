@@ -2,7 +2,7 @@
 
 **Programme:** Digital Electronics — Agentic AI Mini Project Programme  
 **Project ID & Title:** P13 — Vending Machine FSM Agent  
-**Team:** Team 17 — Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`)  
+**Team:** Team 17 — Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`), Nandish K (`1DT25EC088`), Manoj TN (`1DT25EC081`)  
 **College:** Dayananda Sagar Academy of Technology and Management  
 **Block Type:** Finite-State Machine (Mealy Sequential Logic)  
 **Implementation Stack:** Pure Python + Gate-Level Sequential Simulator + Quine-McCluskey Minimizer (No HDL/Verilog required)

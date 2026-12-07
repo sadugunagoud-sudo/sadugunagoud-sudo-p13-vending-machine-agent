@@ -1,14 +1,20 @@
 # Review 1 Presentation (5 Slides) — Project P13: Vending Machine FSM Agent
 
+**Team 17:** Sadashiv Gunagoud (`1DT25EC113`), Mohammad Fayaz (`1DT25EC083`), Nandish K (`1DT25EC088`), Manoj TN (`1DT25EC081`)  
 *Formatted printable slides & PDF:* [05_review1_presentation.html](05_review1_presentation.html) | [05_review1_presentation.pdf](05_review1_presentation.pdf)  
 *Format (PDF Section 3):* 10 minutes presentation (5 slides) + 5 minutes Q&A.
 
 ---
 
-## Slide 1: P13 Vending Machine FSM Agent — Problem & Goal
+## Slide 1: P13 Vending Machine FSM Agent — Problem, Goal & Team Contributions
 - Coin vending controllers are classic **Mealy FSMs** where outputs (`release`, `change`) depend on accumulated balance state and incoming coin input.
 - Goal: Build an AI agent in pure Python (no HDL) that turns plain-English requests into verified gate-level circuits, repairing errors in $\le 3$ attempts.
 - Targets all 5 classic vending FSM errors: wrong total release, missing reset after release, overpayment mishandling, output one clock late (Moore delay), and missing transitions.
+- **Team 17 (25% Each):**
+  - **Sadashiv Gunagoud (`1DT25EC113`):** Gate-Level Simulator, Hand Reference Oracle, Exhaustive Tester & Completeness Checker
+  - **Mohammad Fayaz (`1DT25EC083`):** Quine-McCluskey Minimizer, Circuit Builder, 10 Hand Baselines & Task Suite
+  - **Nandish K (`1DT25EC088`):** Diagnostic Repair Agent, Multi-Provider LLM Client, Fault-Injection Suite & Benchmarking
+  - **Manoj TN (`1DT25EC081`):** Interactive Web Dashboard, SVG Diagrams/Waveforms, 14-Paper Survey, IEEE Paper & Slides
 
 ## Slide 2: Literature Gap (14 Prior Works) & Project Novelty
 - RTL generators (`Chip-Chat`, `VeriGen`, `RTLCoder`) & benchmarks (`VerilogEval`, `RTLLM`, `LLM-FSM`) require Verilog/EDA toolchains inaccessible to pre-HDL students.

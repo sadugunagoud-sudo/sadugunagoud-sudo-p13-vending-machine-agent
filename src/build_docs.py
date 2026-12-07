@@ -209,7 +209,7 @@ def build_ieee_paper_html(root: Path) -> Path:
 <body>
 <div class="header">
   <h1 class="title">An Independent Gate-Level Verification and Diagnostic Repair Agent for Mealy Vending Machine Finite-State Machines</h1>
-  <div class="authors">Sadashiv Gunagoud (1DT25EC113) &bull; Mohammad Fayaz (1DT25EC083)</div>
+  <div class="authors">Sadashiv Gunagoud (1DT25EC113) &bull; Mohammad Fayaz (1DT25EC083) &bull; Nandish K (1DT25EC088) &bull; Manoj TN (1DT25EC081)</div>
   <div class="affil">Department of Electronics &amp; Communication Engineering &bull; Dayananda Sagar Academy of Technology and Management &bull; Team 17 (Project P13)<br/>Repository: https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent</div>
 </div>
 
@@ -333,7 +333,7 @@ def _wrap_slides_html(title: str, subtitle: str, slides: List[Dict[str, str]]) -
           </div>
           <div class="slide-body">{sl['body']}</div>
           <div class="slide-footer">
-            <span>Team 17 (DSATM) &mdash; P13: Vending Machine FSM Agent | Sadashiv Gunagoud (1DT25EC113) &amp; Mohammad Fayaz (1DT25EC083)</span>
+            <span>Team 17 (DSATM) &mdash; P13 | Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088) &amp; Manoj TN (1DT25EC081)</span>
             <span>Slide {idx} / {total}</span>
           </div>
         </section>""")
@@ -365,7 +365,7 @@ def _wrap_slides_html(title: str, subtitle: str, slides: List[Dict[str, str]]) -
   code {{ font-family: Consolas, monospace; font-size: 10.5pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }}
   .badge-pass {{ background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }}
   .badge-fail {{ background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 9pt; }}
-  .slide-footer {{ border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 9.5pt; color: #64748b; display: flex; justify-content: space-between; }}
+  .slide-footer {{ border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 8.3pt; color: #64748b; display: flex; justify-content: space-between; }}
 </style>
 </head>
 <body>
@@ -406,6 +406,18 @@ def build_presentations(root: Path) -> None:
                   <li><b>Output one clock late</b> (Moore confusion)</li>
                 </ul>
               </div>
+            </div>
+            <div class="card" style="margin-top:10px; padding:8px 12px;">
+              <h3 style="margin-bottom:4px;">Team 17 Members &amp; Contributions (DSATM &mdash; Dept. of ECE, 25% Each)</h3>
+              <table style="margin-top:2px; font-size:8.6pt;">
+                <thead><tr><th>Member (USN)</th><th>Primary Modules &amp; Deliverables Owned</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Sadashiv Gunagoud (1DT25EC113)</b></td><td>Gate-Level Simulator, Hand Reference Oracle, Exhaustive Tester &amp; Completeness Checker</td></tr>
+                  <tr><td><b>Mohammad Fayaz (1DT25EC083)</b></td><td>Quine-McCluskey Minimizer, Circuit Builder, 10 Hand Baselines &amp; Task Suite</td></tr>
+                  <tr><td><b>Nandish K (1DT25EC088)</b></td><td>Diagnostic Repair Agent, Multi-Provider LLM Client, Fault-Injection Suite &amp; Benchmarking</td></tr>
+                  <tr><td><b>Manoj TN (1DT25EC081)</b></td><td>Interactive Web Dashboard, SVG Diagrams/Waveforms, 14-Paper Survey, IEEE Paper &amp; Slides</td></tr>
+                </tbody>
+              </table>
             </div>""",
         },
         {
@@ -543,13 +555,24 @@ def build_presentations(root: Path) -> None:
             </div>""",
         },
         {
-            "title": "Error Taxonomy & Reproducibility Readiness",
+            "title": "Error Taxonomy, Team Contributions & Reproducibility",
             "body": """
-            <ul>
-              <li><b>Unit Test Coverage:</b> 16 automated tests covering combinational/DFF/JKFF/TFF simulation, DAG checks, QM exactness, oracle, tester, and repair cap.</li>
-              <li><b>Zero Dependencies:</b> Pure Python 3.10+ standard library guarantees clean peer reproducibility.</li>
-              <li><b>Structured Audit Trail:</b> Every attempt logs prompt, AI model name/version, failing sequence, and gate counts to <code>logs/agent_runs.jsonl</code>.</li>
-            </ul>""",
+            <ul style="font-size:10.6pt; margin-bottom:6px;">
+              <li><b>Unit Test Coverage:</b> Automated tests covering combinational/DFF/JKFF/TFF simulation, DAG checks, QM exactness, oracle, tester, repair cap &amp; web dashboard.</li>
+              <li><b>Zero Dependencies &amp; Audit Trail:</b> Pure Python 3.10+ stdlib reproducibility with structured JSONL logs in <code>logs/agent_runs.jsonl</code>.</li>
+            </ul>
+            <div class="card" style="padding:8px 12px;">
+              <h3 style="margin-bottom:4px;">Team 17 Individual Contributions (25% Share Each)</h3>
+              <table style="margin-top:2px; font-size:8.5pt;">
+                <thead><tr><th>Member (USN)</th><th>Modules Owned</th><th>Verification &amp; Viva Responsibility</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Sadashiv Gunagoud (1DT25EC113)</b></td><td><code>simulator.py</code>, <code>reference_model.py</code>, <code>coin_generator.py</code>, <code>tester.py</code>, <code>state_table_checker.py</code></td><td>Hand-written oracle, Mealy gate simulator, DAG checks &amp; 5-class fault classifier.</td></tr>
+                  <tr><td><b>Mohammad Fayaz (1DT25EC083)</b></td><td><code>minimizer.py</code>, <code>circuit_builder.py</code>, <code>hand_designs.py</code>, <code>task_set_p13.json</code></td><td>Exact Quine-McCluskey with don't-cares, gate synthesis &amp; 10 hand baselines.</td></tr>
+                  <tr><td><b>Nandish K (1DT25EC088)</b></td><td><code>llm_client.py</code>, <code>agent.py</code>, <code>logger.py</code>, <code>fault_benchmark.py</code>, <code>run_experiments.py</code>, <code>run_all.py</code></td><td>Multi-provider AI API, 3-attempt repair loop, 6 fault demos &amp; 30-trial benchmark.</td></tr>
+                  <tr><td><b>Manoj TN (1DT25EC081)</b></td><td><code>web_app.py</code>, <code>index.html</code>, <code>diagram.py</code>, <code>build_docs.py</code>, <code>docs/</code>, <code>paper/</code></td><td>Web dashboard, SVG diagrams/waveforms, 14-paper survey, IEEE paper &amp; PDFs.</td></tr>
+                </tbody>
+              </table>
+            </div>""",
         },
     ]
 
@@ -659,7 +682,7 @@ def build_problem_statement_pdf(root: Path) -> None:
   .svg-wrap svg {{ max-width: 100%; height: auto; display: block; margin: 6px auto; }}
 </style></head><body>
   <h1>One-Page Problem Statement &mdash; Project P13: Vending Machine FSM Agent</h1>
-  <div class="meta"><b>Team 17:</b> Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083) &nbsp;|&nbsp; <b>College:</b> Dayananda Sagar Academy of Technology and Management<br/><b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Block:</b> Mealy FSM &nbsp;|&nbsp; <b>Stack:</b> Pure Python + Gate Simulator + Quine-McCluskey (No HDL)</div>
+  <div class="meta"><b>Team 17:</b> Sadashiv Gunagoud (1DT25EC113), Mohammad Fayaz (1DT25EC083), Nandish K (1DT25EC088), Manoj TN (1DT25EC081) &nbsp;|&nbsp; <b>College:</b> Dayananda Sagar Academy of Technology and Management<br/><b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Block:</b> Mealy FSM &nbsp;|&nbsp; <b>Stack:</b> Pure Python + Gate Simulator + Quine-McCluskey (No HDL)</div>
   <h2>1. Problem Statement</h2>
   <p>A coin-operated vending machine is a canonical Mealy FSM whose dispense (<code>release</code>) and excess <code>change</code> outputs depend on both accumulated balance state and incoming coin input. One-shot AI generation of FSM logic frequently fails due to wrong-total release, missing reset-on-dispense transitions, mishandled overpayment, omitted transitions, or Moore-style one-clock output latency. This project develops an autonomous <b>Vending Machine FSM Agent</b> in pure Python that reads plain-English specifications, drafts state diagrams and Mealy tables via an AI Model API, compiles them into minimized D-flip-flop + logic-gate circuits, verifies every coin sequence up to length 5 against an independently hand-written reference model, and feeds failing traces back for up to 3 repair attempts.</p>
   <h2>2. Core Objectives</h2>
@@ -684,11 +707,138 @@ def build_problem_statement_pdf(root: Path) -> None:
     _html_to_pdf(html_path, root / "docs" / "01_one_page_problem_statement.pdf")
 
 
+def build_declaration_and_contribution_pdfs(root: Path) -> None:
+    docs_dir = root / "docs"
+
+    contrib_html = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>P13 Individual Contribution Statement</title>
+<style>
+  @page { size: letter; margin: 0.6in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 1.4; color: #0f172a; margin: 0; }
+  h1 { font-size: 15.5pt; color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 5px; margin: 0 0 10px 0; }
+  h2 { font-size: 11.5pt; color: #1e3a8a; margin: 14px 0 6px 0; }
+  .meta { background: #eff6ff; padding: 8px 12px; border-radius: 6px; font-size: 9.2pt; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.2pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
+  ul.signoff { list-style: none; padding: 0; margin: 8px 0; }
+  ul.signoff li { margin: 10px 0; font-size: 9.6pt; }
+</style></head><body>
+  <h1>Individual Contribution Statement &mdash; Project P13: Vending Machine FSM Agent</h1>
+  <div class="meta">
+    <b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Team:</b> Team 17 &ndash; DSATM (Dept. of ECE)<br/>
+    <b>Repository:</b> https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent &nbsp;|&nbsp; <b>Milestone:</b> Final Review
+  </div>
+  <h2>Team Contribution Matrix (4 Members &mdash; 25% Each)</h2>
+  <table>
+    <thead><tr><th style="width:18%;">Member (USN)</th><th style="width:32%;">Primary Modules &amp; Deliverables Owned</th><th style="width:40%;">Verification &amp; Viva Responsibilities</th><th style="width:10%; text-align:center;">Share</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Sadashiv Gunagoud</b><br/><code>1DT25EC113</code></td>
+        <td><code>src/simulator.py</code>, <code>src/reference_model.py</code>, <code>src/coin_generator.py</code>, <code>src/tester.py</code>, <code>src/state_table_checker.py</code>, <code>tests/test_simulator.py</code>, <code>tests/test_reference_and_tester.py</code></td>
+        <td>Hand-wrote and validated the arithmetic oracle, cycle-accurate Mealy gate-level simulator, netlist DAG validator, completeness checker, and 5-class error classifier. Explains Mealy vs. Moore timing and verification independence in reviews and viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Mohammad Fayaz</b><br/><code>1DT25EC083</code></td>
+        <td><code>src/minimizer.py</code>, <code>src/circuit_builder.py</code>, <code>src/hand_designs.py</code>, <code>tasks/task_set_p13.json</code>, <code>tests/test_minimizer.py</code>, <code>tests/test_circuit_builder.py</code></td>
+        <td>Implemented exact Quine-McCluskey minimization with don't-cares, gate-level DFF synthesis, all 10 canonical hand-designed Mealy baselines (<code>T01</code>&ndash;<code>T10</code>), and the fixed 10-task benchmark suite. Explains K-map/QM gate savings in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Nandish K</b><br/><code>1DT25EC088</code></td>
+        <td><code>src/llm_client.py</code>, <code>src/agent.py</code>, <code>src/logger.py</code>, <code>src/fault_benchmark.py</code>, <code>src/run_experiments.py</code>, <code>run_all.py</code>, <code>tests/test_agent_repair_loop.py</code></td>
+        <td>Built and validated the multi-provider AI Model API client, bounded 3-attempt diagnostic repair loop, deterministic fault-injection suite (<code>F01</code>&ndash;<code>F06</code>), 30-trial Gemini benchmark pipeline, CLI runner, and JSONL audit logger. Runs live demos in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Manoj TN</b><br/><code>1DT25EC081</code></td>
+        <td><code>web_app.py</code>, <code>web/index.html</code>, <code>index.html</code>, <code>src/diagram.py</code>, <code>src/build_docs.py</code>, <code>tests/test_web_app.py</code>, <code>docs/01..10</code>, <code>paper/ieee_conference_paper.tex</code>, <code>paper/references.bib</code></td>
+        <td>Developed the interactive local &amp; GitHub Pages web dashboard, SVG state-diagram/waveform/chart generators, automated HTML/PDF doc builder, 14-paper literature review &amp; novelty analysis, IEEE paper, and review presentations. Explains literature gaps &amp; UI simulator in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Member Sign-Off</h2>
+  <ul class="signoff">
+    <li><b>Sadashiv Gunagoud (<code>1DT25EC113</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Mohammad Fayaz (<code>1DT25EC083</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Nandish K (<code>1DT25EC088</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Manoj TN (<code>1DT25EC081</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+  </ul>
+</body></html>"""
+    contrib_html_path = docs_dir / "09_individual_contribution_statement.html"
+    contrib_html_path.write_text(contrib_html, encoding="utf-8")
+    _html_to_pdf(contrib_html_path, docs_dir / "09_individual_contribution_statement.pdf")
+
+    ai_html = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>P13 AI-Use Declaration</title>
+<style>
+  @page { size: letter; margin: 0.6in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #0f172a; margin: 0; }
+  h1 { font-size: 15.5pt; color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 5px; margin: 0 0 10px 0; }
+  h2 { font-size: 11.2pt; color: #1e3a8a; margin: 12px 0 6px 0; }
+  .meta { background: #eff6ff; padding: 8px 12px; border-radius: 6px; font-size: 9.2pt; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
+  ol { padding-left: 18px; margin: 4px 0; }
+  li { margin: 4px 0; }
+</style></head><body>
+  <h1>AI-Use Declaration &mdash; Project P13: Vending Machine FSM Agent</h1>
+  <div class="meta">
+    <b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Team:</b> Team 17 &ndash; Dayananda Sagar Academy of Technology and Management<br/>
+    <b>Repository:</b> https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent
+  </div>
+  <h2>1. Declared AI Models &amp; Versions Used</h2>
+  <table>
+    <thead><tr><th>Role</th><th>AI Model Name &amp; Version</th><th>Purpose</th><th>Verification Method</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Design-under-Test Agent Backend</td>
+        <td>Google Gemini API: <code>gemini-3-flash-preview</code> (runs 1&ndash;23) &amp; <code>gemini-3.5-flash-lite</code> via <code>gemini-flash-lite-latest</code> (runs 24&ndash;30)</td>
+        <td>Reads plain-English vending machine requests, drafts Mealy state tables, and applies repairs from failing traces.</td>
+        <td>Exhaustively verified on every coin sequence up to length 5 against hand-written <code>VendingReferenceModel</code> and cycle-accurate <code>GateLevelSimulator</code> (30/30 runs passed).</td>
+      </tr>
+      <tr>
+        <td>Development &amp; Documentation Assistant</td>
+        <td>Google Antigravity (Gemini)</td>
+        <td>Assisted with project scaffolding, Quine-McCluskey/SVG utilities, unit tests, and IEEE paper/slide templates.</td>
+        <td>Verified via <code>unittest</code> suite, manual code inspection, hand-verified truth tables, and literature citation checks against primary sources.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>2. Independent Verification Compliance (Programme Rule 3 &amp; Rule 8)</h2>
+  <ol>
+    <li><b>No AI Self-Grading:</b> <code>src/reference_model.py</code>, <code>src/coin_generator.py</code>, <code>src/state_table_checker.py</code>, and <code>src/tester.py</code> are deterministic Python implementations independently audited by the team.</li>
+    <li><b>Hand-Designed Baselines:</b> All 10 golden hand designs (<code>src/hand_designs.py</code>) were checked via truth tables, Quine-McCluskey minimization, and exhaustive simulation prior to agent evaluation.</li>
+    <li><b>Honest Reporting:</b> Synthetic fault-injection outputs (<code>results/fault_injection_results.json</code>) are tagged <code>is_synthetic_test=True</code> and separated from live AI benchmark results (<code>results/live_experiments/</code>).</li>
+    <li><b>Authoritative Citations:</b> All 14 references in <code>docs/02_literature_table_and_novelty.md</code> and <code>paper/references.bib</code> were cross-checked against arXiv/IEEE/ACM publications.</li>
+  </ol>
+  <h2>3. Team Member Signatures</h2>
+  <table>
+    <thead><tr><th>#</th><th>Full Name</th><th>USN</th><th>Role</th><th>Signature</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sadashiv Gunagoud</td><td><code>1DT25EC113</code></td><td>Gate-Level Simulator, Reference Oracle &amp; Exhaustive Tester</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>2</td><td>Mohammad Fayaz</td><td><code>1DT25EC083</code></td><td>Quine-McCluskey Minimizer, Circuit Builder &amp; Hand Baselines</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>3</td><td>Nandish K</td><td><code>1DT25EC088</code></td><td>Diagnostic Repair Agent, LLM Client, Fault Suite &amp; Benchmarking</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+      <tr><td>4</td><td>Manoj TN</td><td><code>1DT25EC081</code></td><td>Interactive Web Dashboard, Diagrams, Literature Survey &amp; IEEE Paper</td><td>_____________________</td><td><code>__/__/2026</code></td></tr>
+    </tbody>
+  </table>
+</body></html>"""
+    ai_html_path = docs_dir / "08_ai_use_declaration.html"
+    ai_html_path.write_text(ai_html, encoding="utf-8")
+    _html_to_pdf(ai_html_path, docs_dir / "08_ai_use_declaration.pdf")
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     build_problem_statement_pdf(root)
     build_ieee_paper_html(root)
     build_presentations(root)
+    build_declaration_and_contribution_pdfs(root)
     print("Built all HTML and PDF submission artifacts.")
 
 

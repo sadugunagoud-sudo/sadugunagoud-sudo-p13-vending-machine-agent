@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>P13 Individual Contribution Statement</title>
+<style>
+  @page { size: letter; margin: 0.6in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 1.4; color: #0f172a; margin: 0; }
+  h1 { font-size: 15.5pt; color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 5px; margin: 0 0 10px 0; }
+  h2 { font-size: 11.5pt; color: #1e3a8a; margin: 14px 0 6px 0; }
+  .meta { background: #eff6ff; padding: 8px 12px; border-radius: 6px; font-size: 9.2pt; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.2pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
+  ul.signoff { list-style: none; padding: 0; margin: 8px 0; }
+  ul.signoff li { margin: 10px 0; font-size: 9.6pt; }
+</style></head><body>
+  <h1>Individual Contribution Statement &mdash; Project P13: Vending Machine FSM Agent</h1>
+  <div class="meta">
+    <b>Programme:</b> Digital Electronics &ndash; Agentic AI Mini Project Programme &nbsp;|&nbsp; <b>Team:</b> Team 17 &ndash; DSATM (Dept. of ECE)<br/>
+    <b>Repository:</b> https://github.com/sadugunagoud-sudo/sadugunagoud-sudo-p13-vending-machine-agent &nbsp;|&nbsp; <b>Milestone:</b> Final Review
+  </div>
+  <h2>Team Contribution Matrix (4 Members &mdash; 25% Each)</h2>
+  <table>
+    <thead><tr><th style="width:18%;">Member (USN)</th><th style="width:32%;">Primary Modules &amp; Deliverables Owned</th><th style="width:40%;">Verification &amp; Viva Responsibilities</th><th style="width:10%; text-align:center;">Share</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Sadashiv Gunagoud</b><br/><code>1DT25EC113</code></td>
+        <td><code>src/simulator.py</code>, <code>src/reference_model.py</code>, <code>src/coin_generator.py</code>, <code>src/tester.py</code>, <code>src/state_table_checker.py</code>, <code>tests/test_simulator.py</code>, <code>tests/test_reference_and_tester.py</code></td>
+        <td>Hand-wrote and validated the arithmetic oracle, cycle-accurate Mealy gate-level simulator, netlist DAG validator, completeness checker, and 5-class error classifier. Explains Mealy vs. Moore timing and verification independence in reviews and viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Mohammad Fayaz</b><br/><code>1DT25EC083</code></td>
+        <td><code>src/minimizer.py</code>, <code>src/circuit_builder.py</code>, <code>src/hand_designs.py</code>, <code>tasks/task_set_p13.json</code>, <code>tests/test_minimizer.py</code>, <code>tests/test_circuit_builder.py</code></td>
+        <td>Implemented exact Quine-McCluskey minimization with don't-cares, gate-level DFF synthesis, all 10 canonical hand-designed Mealy baselines (<code>T01</code>&ndash;<code>T10</code>), and the fixed 10-task benchmark suite. Explains K-map/QM gate savings in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Nandish K</b><br/><code>1DT25EC088</code></td>
+        <td><code>src/llm_client.py</code>, <code>src/agent.py</code>, <code>src/logger.py</code>, <code>src/fault_benchmark.py</code>, <code>src/run_experiments.py</code>, <code>run_all.py</code>, <code>tests/test_agent_repair_loop.py</code></td>
+        <td>Built and validated the multi-provider AI Model API client, bounded 3-attempt diagnostic repair loop, deterministic fault-injection suite (<code>F01</code>&ndash;<code>F06</code>), 30-trial Gemini benchmark pipeline, CLI runner, and JSONL audit logger. Runs live demos in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+      <tr>
+        <td><b>Manoj TN</b><br/><code>1DT25EC081</code></td>
+        <td><code>web_app.py</code>, <code>web/index.html</code>, <code>index.html</code>, <code>src/diagram.py</code>, <code>src/build_docs.py</code>, <code>tests/test_web_app.py</code>, <code>docs/01..10</code>, <code>paper/ieee_conference_paper.tex</code>, <code>paper/references.bib</code></td>
+        <td>Developed the interactive local &amp; GitHub Pages web dashboard, SVG state-diagram/waveform/chart generators, automated HTML/PDF doc builder, 14-paper literature review &amp; novelty analysis, IEEE paper, and review presentations. Explains literature gaps &amp; UI simulator in viva.</td>
+        <td style="text-align:center;"><b>25%</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Member Sign-Off</h2>
+  <ul class="signoff">
+    <li><b>Sadashiv Gunagoud (<code>1DT25EC113</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Mohammad Fayaz (<code>1DT25EC083</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Nandish K (<code>1DT25EC088</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+    <li><b>Manoj TN (<code>1DT25EC081</code>) Signature:</b> _______________________ &nbsp;&nbsp; Date: <code>__/__/2026</code></li>
+  </ul>
+</body></html>
