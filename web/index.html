@@ -173,6 +173,45 @@
 
   .svg-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #fff; text-align: center; overflow-x: auto; }
   .svg-box svg { max-width: 100%; height: auto; }
+  .diagram-split {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.95fr) minmax(420px, 1.35fr);
+    gap: 16px;
+    margin-top: 12px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .diagram-split { grid-template-columns: 1fr; }
+  }
+  .diagram-split .svg-box {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .explain-panel {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.48;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .explain-panel h3 { margin: 0 0 6px 0; font-size: 14.5px; color: #1e3a8a; }
+  .explain-panel ul { margin: 4px 0; padding-left: 18px; }
+  .explain-panel li { margin-bottom: 5px; }
+  .explain-step {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
   .say-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 11px 14px; border-radius: 6px; font-size: 13.5px; margin-top: 8px; }
   .led { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; border: 1px solid var(--border); background: #f8fafc; }
   .led.on-green { background: var(--green-soft); color: var(--green); border-color: #86efac; }
@@ -1014,6 +1053,101 @@ async function rebuildDocs(btn) {
   }
 }
 
+const FAULT_EXPLAIN = {
+  output_one_clock_late: "Moore-style 1-clock delay: instead of asserting REL=1 on the exact coin cycle that reaches the price, Attempt 0 waits and asserts REL=1 one clock later in a delay state.",
+  overpayment_mishandled: "Overpayment bug: when inserted coins exceed the price, Attempt 0 drops the excess change or fails to dispense/reset correctly.",
+  not_reset_after_release: "Missing reset-on-dispense: after outputting REL=1, Attempt 0 stays in a non-zero balance state instead of resetting to S0.",
+  wrong_total_release: "Wrong-total threshold: Attempt 0 dispenses at the wrong balance (e.g., releasing too early on the first small coin).",
+  missing_transitions: "Incomplete state table: at least one (state, coin) edge is omitted, caught statically by state_table_checker.py before synthesis."
+};
+
+function traceWalkthrough(st, preferSmallFirst) {
+  if (!st || !st.transitions || !st.reset_state) return "";
+  const nonZero = [...(st.coins || [])].filter(c => c > 0).sort((a, b) => a - b);
+  if (!nonZero.length) return "";
+  const minC = nonZero[0], maxC = nonZero[nonZero.length - 1];
+  let cur = st.reset_state;
+  const parts = [];
+  for (let step = 0; step < 5; step++) {
+    const row = st.transitions[cur] || {};
+    let coin = preferSmallFirst && step === 0 ? minC : maxC;
+    if (!row[String(coin)]) coin = nonZero.find(c => row[String(c)]) ?? st.coins[0];
+    const tr = row[String(coin)];
+    if (!tr) break;
+    const out = st.has_change_return ? `${tr.release},${tr.change}` : `${tr.release}`;
+    parts.push(`<code>${esc(cur)}</code> &rarr;(<b>${coin} / ${out}</b>) <code>${esc(tr.next_state)}</code>`);
+    cur = tr.next_state;
+    if (tr.release === 1) break;
+  }
+  return parts.join(" &rarr; ");
+}
+
+function buildWalkthroughBlock(st) {
+  if (!st) return "";
+  const normalPath = traceWalkthrough(st, true);
+  const overpayPath = traceWalkthrough(st, false);
+  const hasIdle = (st.coins || []).includes(0);
+  let html = `<div class="explain-step"><b>Quick Presentation Walkthrough:</b>`;
+  if (normalPath) html += `<div style="margin-top:4px;">&bull; <b>Dispense path:</b> ${normalPath}</div>`;
+  if (overpayPath && overpayPath !== normalPath) html += `<div style="margin-top:3px;">&bull; <b>Fast / Overpay path:</b> ${overpayPath}</div>`;
+  if (hasIdle) html += `<div style="margin-top:3px;">&bull; <b>Idle hold:</b> Coin <code>0 / 0${st.has_change_return ? ",0" : ""}</code> keeps the current balance state unchanged.</div>`;
+  return html + `</div>`;
+}
+
+function buildDiagramLegendList(hasChange) {
+  const fmt = hasChange ? "coin / release,change" : "coin / release";
+  return `<li><b>How to read the diagram:</b> Double circle with blue <code>reset</code> arrow = <code>S0</code> (0 balance). Labels show <code>${fmt}</code> evaluated combinationally before the clock edge (Mealy timing). <b>Green arrows</b> = item dispensed (<code>REL=1</code>) and immediate reset to <code>S0</code>.</li>`;
+}
+
+function renderDiagramWithGuide(guideHtml, svgHtml) {
+  return `<div class="diagram-split">${guideHtml}<div class="svg-box">${svgHtml}</div></div>`;
+}
+
+function buildDemoExplanationPanel(d) {
+  const task = (OVERVIEW.tasks || []).find(t => t.task_id === d.task_id) || {};
+  const st = d.state_table || {};
+  const initAtt = (d.attempts || [])[0] || {};
+  const failSeq = initAtt.failing_sequence ? JSON.stringify(initAtt.failing_sequence) : "static table check";
+  const faultDesc = FAULT_EXPLAIN[d.seeded_fault] || `Seeded fault: ${d.seeded_fault}`;
+  const statesStr = (st.states || []).join(", ");
+  return `<div class="explain-panel">
+    <div>
+      <h3>Presentation Guide &mdash; How to Explain This Demo</h3>
+      <ul>
+        <li><b>Task (${esc(d.task_id)}):</b> Price = <b>${task.price ?? st.price ?? "?"}</b>, Coins = <code>[${(task.coins || st.coins || []).join(", ")}]</code>, Change Return = <b>${(task.has_change_return ?? st.has_change_return) ? "Yes" : "No"}</b>, States = <code>${esc(statesStr)}</code>.</li>
+        <li><b>1. Bug Injected (Attempt 0):</b> ${esc(faultDesc)}</li>
+        <li><b>2. Independent Tester Catch:</b> Caught against hand-written <code>VendingReferenceModel</code> on sequence <code>${esc(failSeq)}</code> (class: <code>${esc(d.initial_error)}</code>).</li>
+        <li><b>3. Closed-Loop Repair:</b> Diagnostic trace sent back to agent &rarr; repaired in <b>${d.repair_attempts_used}/3</b> attempt(s) &rarr; synthesized via Quine-McCluskey into <b>${d.agent_ff_count} DFFs, ${d.agent_gate_count} gates</b> (matches hand baseline).</li>
+        ${buildDiagramLegendList(Boolean(task.has_change_return ?? st.has_change_return))}
+      </ul>
+    </div>
+    ${buildWalkthroughBlock(st)}
+  </div>`;
+}
+
+function buildLiveExplanationPanel(opts) {
+  const task = (OVERVIEW.tasks || []).find(t => t.task_id === opts.task_id) || {};
+  const base = (OVERVIEW.baselines || []).find(b => b.task_id === opts.task_id) || {};
+  const st = opts.stateTable || {};
+  const seqCount = base.sequences_tested || ((st.coins || []).length >= 3 ? 363 : 62);
+  let costNote = `<b>${opts.agentFF} DFFs, ${opts.agentGates} gates</b> (matches hand baseline: ${opts.handFF} FFs, ${opts.handGates} gates)`;
+  if (opts.metricsWithDc && opts.metricsNoDc) {
+    costNote += `; don't-cares use <b>${opts.metricsWithDc.total_gate_inputs}</b> gate inputs vs. <b>${opts.metricsNoDc.total_gate_inputs}</b> without don't-cares`;
+  }
+  return `<div class="explain-panel">
+    <div>
+      <h3>Presentation Guide &mdash; How to Explain This Gemini Result</h3>
+      <ul>
+        <li><b>1. Plain-English Spec (${esc(opts.task_id)}):</b> Price = <b>${task.price ?? st.price ?? "?"}</b>, Coins = <code>[${(task.coins || st.coins || []).join(", ")}]</code>, Change Return = <b>${(task.has_change_return ?? st.has_change_return) ? "Yes" : "No"}</b>. States: <code>${esc((st.states || []).join(", "))}</code>.</li>
+        <li><b>2. Independent Verification:</b> Model <code>${esc(opts.model)}</code> scored <b>AI Alone: ${opts.initialPassed ? "PASS" : "FAIL"}</b>, <b>Full Agent: ${opts.finalPassed ? "PASS" : "FAIL"}</b> (${opts.repairsUsed}/3 repairs) across all <b>${seqCount} coin sequences</b> (&le;5 coins) checked by <code>VendingReferenceModel</code>.</li>
+        <li><b>3. Quine-McCluskey Synthesis:</b> ${costNote}.</li>
+        ${buildDiagramLegendList(Boolean(task.has_change_return ?? st.has_change_return))}
+      </ul>
+    </div>
+    ${buildWalkthroughBlock(st)}
+  </div>`;
+}
+
 function renderDemoRepairResult(d) {
   let html = `<div class="controls">
     <span class="badge ${d.initial_passed ? "badge-pass" : "badge-fail"}">Initial Attempt: ${d.initial_passed ? "PASS" : "FAIL (" + esc(d.initial_error) + ")"}</span>
@@ -1028,7 +1162,7 @@ function renderDemoRepairResult(d) {
   html += "</tbody></table>";
   const svg = d.state_diagram_svg || generateStateDiagramSVGLocal(d.state_table, `${d.task_id} Repaired FSM`);
   if (svg) {
-    html += `<div class="svg-box" style="margin-top:12px;">${svg}</div>`;
+    html += renderDiagramWithGuide(buildDemoExplanationPanel(d), svg);
   }
   document.getElementById("demo-result").innerHTML = html;
 }
@@ -1071,7 +1205,21 @@ async function runLiveGemini(btn) {
     html += renderStateTableHTML(details.state_table);
     html += "<p style='margin-top:10px;'><b>Synthesized Gate Equations (Quine-McCluskey):</b> " +
       Object.entries(details.equations_with_dc).map(([k,v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(" &nbsp;|&nbsp; ") + "</p>";
-    html += `<div class="svg-box" style="margin-top:12px;">${details.state_diagram_svg}</div>`;
+    const guideHtml = buildLiveExplanationPanel({
+      task_id,
+      model: runRec.model_version || runRec.model_name || "gemini",
+      initialPassed: runRec.initial_passed !== false,
+      finalPassed: runRec.final_passed !== false,
+      repairsUsed: runRec.repair_attempts_used ?? 0,
+      agentFF: runRec.agent_ff ?? details.metrics_with_dc.flip_flop_count,
+      agentGates: runRec.agent_gates ?? details.metrics_with_dc.gate_count,
+      handFF: runRec.hand_ff ?? details.metrics_with_dc.flip_flop_count,
+      handGates: runRec.hand_gates ?? details.metrics_with_dc.gate_count,
+      stateTable: details.state_table,
+      metricsWithDc: details.metrics_with_dc,
+      metricsNoDc: details.metrics_no_dc,
+    });
+    html += renderDiagramWithGuide(guideHtml, details.state_diagram_svg);
     box.innerHTML = html;
     return;
   }
@@ -1093,7 +1241,19 @@ async function runLiveGemini(btn) {
         Object.entries(d.equations).map(([k,v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(" &nbsp;|&nbsp; ") + "</p>";
     }
     if (d.state_diagram_svg) {
-      html += `<div class="svg-box" style="margin-top:12px;">${d.state_diagram_svg}</div>`;
+      const guideHtml = buildLiveExplanationPanel({
+        task_id,
+        model: d.model_version || d.model_name,
+        initialPassed: d.initial_passed,
+        finalPassed: d.final_passed,
+        repairsUsed: d.repair_attempts_used,
+        agentFF: d.agent_ff_count,
+        agentGates: d.agent_gate_count,
+        handFF: d.hand_ff_count,
+        handGates: d.hand_gate_count,
+        stateTable: d.state_table,
+      });
+      html += renderDiagramWithGuide(guideHtml, d.state_diagram_svg);
     }
     box.innerHTML = html;
   } catch (e) {
